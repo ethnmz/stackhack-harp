@@ -34,8 +34,8 @@ export function StatusDetailSkeleton({ label }: StatusDetailSkeletonProps) {
       <div className="min-w-0 flex-1">
         <HackerSkeletonStatus label={label} />
 
-        <div className="mt-4 rounded-xl border border-[#A857FF]/20 bg-[#0B0C15]/80 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-          <HackerSkeleton className="h-6 w-28 rounded-full bg-[#5900FF]/20" />
+        <div className="mt-4 rounded-xl border border-[#E6E1DA] bg-white p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]">
+          <HackerSkeleton className="h-6 w-28 rounded-full bg-[#6B0000]/20" />
           <HackerSkeleton className="mt-4 h-6 w-3/5" />
           <HackerSkeleton className="mt-3 h-3 w-full" />
           <HackerSkeleton className="mt-2 h-3 w-4/5" />
@@ -43,9 +43,9 @@ export function StatusDetailSkeleton({ label }: StatusDetailSkeletonProps) {
 
         <section className="mt-6">
           <HackerSkeleton className="h-2.5 w-28" />
-          <div className="mt-3 rounded-xl border border-white/10 bg-[#0B0C15]/60 p-4">
+          <div className="mt-3 rounded-xl border border-[#3A0000]/10 bg-white p-4">
             <HackerSkeleton className="h-3.5 w-1/3" />
-            <div className="mt-3 divide-y divide-white/8">
+            <div className="mt-3 divide-y divide-[#3A0000]/8">
               {SUMMARY_ROWS.map(([labelWidth, valueWidth], i) => (
                 <div
                   key={i}

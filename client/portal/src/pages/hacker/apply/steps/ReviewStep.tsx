@@ -20,7 +20,7 @@ interface ReviewStepProps {
   /** Map section id → step index so "Edit" buttons jump to the right step. */
   sectionStepMap: Record<string, number>;
   /** Section that hosts the resume uploader. */
-  resumeSectionId?: string;
+  resumeSectionId?: string | null;
 }
 
 function ReviewSection({
@@ -120,7 +120,7 @@ export function ReviewStep({
   return (
     <div className="space-y-7">
       <div className="space-y-1">
-        <h1 className="text-3xl font-light tracking-tight text-black">
+        <h1 className="font-sage text-3xl tracking-tight text-[#6B0000] uppercase md:text-4xl">
           Review
         </h1>
         <p className="text-sm font-light text-[#8A8A8A]">

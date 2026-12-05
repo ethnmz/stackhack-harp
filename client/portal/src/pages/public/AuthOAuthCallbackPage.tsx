@@ -52,7 +52,7 @@ export default function AuthOAuthCallback() {
         <MascotField />
 
         <div className="pointer-events-none absolute inset-x-5 top-5 z-30 flex items-center justify-between font-mono text-[9px] tracking-[0.28em] text-white/45 uppercase sm:inset-x-8 sm:text-[10px]">
-          <span>HackUTD // Secure portal</span>
+          <span>StackHack // Hacker portal</span>
           <span>MMXXVI</span>
         </div>
 
@@ -60,7 +60,7 @@ export default function AuthOAuthCallback() {
           <div className="w-full max-w-[520px]">
             <img
               src={zeroDayTitle}
-              alt="HackUTD Zero Day"
+              alt="StackHack"
               className="mx-auto mb-5 w-full max-w-[430px] object-contain"
             />
 

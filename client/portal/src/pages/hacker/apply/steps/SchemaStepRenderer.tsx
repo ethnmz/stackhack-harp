@@ -56,16 +56,16 @@ type FormContext = ReturnType<typeof useFormContext<ApplicationFormValues>>;
 const underlineField =
   "h-11 rounded-none border-0 border-b border-[#D9D9D9] bg-transparent px-0 pt-3.5 pb-1 text-base font-light shadow-none transition-colors focus-visible:border-black focus-visible:ring-0 dark:bg-transparent";
 
-const fieldLabel = "text-sm font-light text-white/90";
+const fieldLabel = "text-sm font-light text-[#2A1715]/90";
 
 // Soft charcoal dropdown panel. It is lighter than the portal surface for
 // visibility while remaining part of the dark theme. It slides down out of the
 // trigger with zoom/scale neutralized so the motion stays directional.
 const selectContent =
-  "origin-top overflow-hidden rounded-lg border border-white/15 !bg-[#292B35] p-0 !text-white shadow-[0_18px_45px_rgba(0,0,0,0.48)] ease-[cubic-bezier(0.16,1,0.3,1)] data-[state=open]:duration-[400ms] data-[state=closed]:duration-200 data-[state=open]:!zoom-in-100 data-[state=closed]:!zoom-out-100 data-[side=bottom]:!slide-in-from-top-3 data-[side=top]:!slide-in-from-bottom-3";
+  "origin-top overflow-hidden rounded-lg border border-[#3A0000]/15 !bg-[#EFE4D2] p-0 !text-[#2A1715] shadow-[0_18px_45px_rgba(58,0,0,0.10)] ease-[cubic-bezier(0.16,1,0.3,1)] data-[state=open]:duration-[400ms] data-[state=closed]:duration-200 data-[state=open]:!zoom-in-100 data-[state=closed]:!zoom-out-100 data-[side=bottom]:!slide-in-from-top-3 data-[side=top]:!slide-in-from-bottom-3";
 
 const selectItem =
-  "flex w-full cursor-pointer items-center justify-between gap-2 border-b border-white/10 px-5 py-3.5 text-left text-sm font-light text-white/90 transition-colors last:border-b-0 hover:bg-white/10 hover:text-white focus-visible:bg-white/10 focus-visible:text-white focus-visible:outline-none";
+  "flex w-full cursor-pointer items-center justify-between gap-2 border-b border-[#3A0000]/10 px-5 py-3.5 text-left text-sm font-light text-[#2A1715]/90 transition-colors last:border-b-0 hover:bg-[#3A0000]/10 hover:text-[#2A1715] focus-visible:bg-[#3A0000]/10 focus-visible:text-[#2A1715] focus-visible:outline-none";
 
 interface SchemaStepRendererProps {
   sectionLabel: string;
@@ -143,7 +143,7 @@ export function SchemaStepRenderer({
     <div className="space-y-7">
       <h1
         className={cn(
-          "text-3xl font-light tracking-tight text-black",
+          "font-sage text-3xl tracking-tight text-[#6B0000] uppercase md:text-4xl",
           headingClassName,
         )}
       >
@@ -451,7 +451,7 @@ function SchemaFormField({
                 </FormControl>
               </div>
               <div className="min-w-0 flex-1 space-y-1">
-                <FormLabel className="block text-sm leading-6 font-extralight text-white/90">
+                <FormLabel className="block text-sm leading-6 font-extralight text-[#2A1715]/90">
                   {renderLabel(field.label)}
                   {requiredMark}
                 </FormLabel>
@@ -759,17 +759,17 @@ function SchemaCombobox({
           <DialogContent
             showCloseButton={false}
             data-hacker-form-dropdown
-            className="fixed inset-0 z-50 flex max-h-dvh w-full max-w-full translate-x-0 translate-y-0 flex-col rounded-none border-0 !bg-[#292B35] p-0 !text-white"
+            className="fixed inset-0 z-50 flex max-h-dvh w-full max-w-full translate-x-0 translate-y-0 flex-col rounded-none border-0 !bg-[#EFE4D2] p-0 !text-[#2A1715]"
           >
             {/* Close button */}
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-              <span className="text-sm font-light text-white/70">
+            <div className="flex items-center justify-between border-b border-[#3A0000]/10 px-4 py-3">
+              <span className="text-sm font-light text-[#2A1715]/70">
                 {field.label}
               </span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="flex size-8 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+                className="flex size-8 items-center justify-center rounded-full text-[#2A1715]/60 transition-colors hover:bg-[#3A0000]/10 hover:text-[#2A1715]"
               >
                 <X className="size-5" />
               </button>
@@ -879,12 +879,12 @@ function ComboboxContent({
   }, [setOtherMode, formField, query, setOpen]);
 
   return (
-    <Command className="bg-transparent text-white [&_[data-slot=command-input-wrapper]]:border-white/10">
+    <Command className="bg-transparent text-[#2A1715] [&_[data-slot=command-input-wrapper]]:border-[#3A0000]/10">
       <CommandInput
         value={query}
         onValueChange={setQuery}
         placeholder={`Search ${field.label.toLowerCase()}...`}
-        className="text-white placeholder:text-white/40"
+        className="text-[#2A1715] placeholder:text-[#2A1715]/40"
       />
       <CommandList
         className={cn(
@@ -892,7 +892,7 @@ function ComboboxContent({
           fullHeight ? "max-h-none flex-1" : "max-h-[300px]",
         )}
       >
-        <CommandEmpty className="px-5 py-3 text-left text-sm font-light text-white/60">
+        <CommandEmpty className="px-5 py-3 text-left text-sm font-light text-[#2A1715]/60">
           No matches — choose "Other" below to enter it manually.
         </CommandEmpty>
         <CommandGroup className="p-0">
@@ -901,11 +901,11 @@ function ComboboxContent({
               key={opt}
               value={opt}
               onSelect={() => handleSelect(opt)}
-              className="cursor-pointer justify-between rounded-none border-b border-white/10 px-5 py-3.5 text-sm font-light text-white/90 data-[selected=true]:bg-white/10 data-[selected=true]:text-white"
+              className="cursor-pointer justify-between rounded-none border-b border-[#3A0000]/10 px-5 py-3.5 text-sm font-light text-[#2A1715]/90 data-[selected=true]:bg-[#3A0000]/10 data-[selected=true]:text-[#2A1715]"
             >
               <span className="min-w-0 truncate">{opt}</span>
               {opt === value && (
-                <Check className="size-4 shrink-0 text-[#21FFF0]" />
+                <Check className="size-4 shrink-0 text-[#B87700]" />
               )}
             </CommandItem>
           ))}
@@ -914,7 +914,7 @@ function ComboboxContent({
       {/* Outside CommandList so it's never hidden by the search filter. */}
       <button
         type="button"
-        className="flex w-full items-center gap-2 border-t border-white/10 px-5 py-3.5 text-left text-sm font-light text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+        className="flex w-full items-center gap-2 border-t border-[#3A0000]/10 px-5 py-3.5 text-left text-sm font-light text-[#2A1715]/70 transition-colors hover:bg-[#3A0000]/10 hover:text-[#2A1715]"
         onClick={handleOther}
       >
         Other (enter manually)

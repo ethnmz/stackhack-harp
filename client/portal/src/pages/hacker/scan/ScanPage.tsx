@@ -41,7 +41,7 @@ export default function ScanPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-5 pt-6 pb-8 md:px-10">
+    <div className="hacker-sheet mt-4 mb-10 max-md:mx-3 md:mt-[72px] mx-auto max-w-2xl px-5 pb-8 pt-6 md:pt-8 md:px-10">
       {/* Admins toggle between their own QR code and the mobile scanner */}
       <div className="relative mx-auto flex w-full max-w-xs rounded-full bg-[#F0F0F0] p-1">
         <span

@@ -25,7 +25,7 @@ export function ScheduleTipHost({ ready }: ScheduleTipHostProps) {
     toast("Browsing the schedule", {
       id: TOAST_ID,
       description:
-        "Tap any event to see its details. Use the filter icon in the top corner to show only certain event types.",
+        "Tap any event to see its details. Use the Filter button to show only certain event types.",
       duration: Infinity,
       cancel: {
         label: "Got it",

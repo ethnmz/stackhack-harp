@@ -1,0 +1,507 @@
+[
+  {
+    "id": "first_name",
+    "type": "text",
+    "label": "First Name",
+    "required": true,
+    "section": "personal",
+    "section_label": "About You",
+    "section_order": 1,
+    "display_order": 1
+  },
+  {
+    "id": "last_name",
+    "type": "text",
+    "label": "Last Name",
+    "required": true,
+    "section": "personal",
+    "section_label": "About You",
+    "section_order": 1,
+    "display_order": 2
+  },
+  {
+    "id": "preferred_name",
+    "type": "text",
+    "label": "Preferred Name (if different)",
+    "required": false,
+    "section": "personal",
+    "section_label": "About You",
+    "section_order": 1,
+    "display_order": 3
+  },
+  {
+    "id": "pronouns",
+    "type": "select",
+    "label": "Pronouns",
+    "required": false,
+    "section": "personal",
+    "section_label": "About You",
+    "section_order": 1,
+    "display_order": 4,
+    "options": [
+      "she/her",
+      "he/him",
+      "they/them",
+      "Other",
+      "Prefer not to say"
+    ]
+  },
+  {
+    "id": "phone",
+    "type": "phone",
+    "label": "Phone Number (for day-of updates)",
+    "required": true,
+    "section": "personal",
+    "section_label": "About You",
+    "section_order": 1,
+    "display_order": 5
+  },
+  {
+    "id": "age",
+    "type": "number",
+    "label": "Age on March 6, 2027",
+    "required": true,
+    "section": "personal",
+    "section_label": "About You",
+    "section_order": 1,
+    "display_order": 6,
+    "validation": {
+      "min": 18,
+      "max": 99
+    }
+  },
+  {
+    "id": "country_of_residence",
+    "type": "text",
+    "label": "Country of Residence",
+    "required": true,
+    "section": "personal",
+    "section_label": "About You",
+    "section_order": 1,
+    "display_order": 7
+  },
+  {
+    "id": "gender",
+    "type": "select",
+    "label": "Gender",
+    "required": false,
+    "section": "personal",
+    "section_label": "About You",
+    "section_order": 1,
+    "display_order": 8,
+    "options": [
+      "Woman",
+      "Man",
+      "Non-binary",
+      "Prefer to self-describe",
+      "Prefer not to say"
+    ]
+  },
+  {
+    "id": "race",
+    "type": "multi_select",
+    "label": "Race / Ethnicity (select all that apply)",
+    "required": false,
+    "section": "personal",
+    "section_label": "About You",
+    "section_order": 1,
+    "display_order": 9,
+    "options": [
+      "Black or African American",
+      "Hispanic or Latino/a/x",
+      "Native American or Alaska Native",
+      "Native Hawaiian or Pacific Islander",
+      "Asian",
+      "Middle Eastern or North African",
+      "White",
+      "Other",
+      "Prefer not to say"
+    ]
+  },
+  {
+    "id": "first_gen",
+    "type": "select",
+    "label": "Are you a first-generation college student?",
+    "required": false,
+    "section": "personal",
+    "section_label": "About You",
+    "section_order": 1,
+    "display_order": 10,
+    "options": [
+      "Yes",
+      "No",
+      "Prefer not to say"
+    ]
+  },
+  {
+    "id": "university",
+    "type": "text",
+    "label": "School",
+    "required": true,
+    "section": "education",
+    "section_label": "School",
+    "section_order": 2,
+    "display_order": 11
+  },
+  {
+    "id": "major",
+    "type": "text",
+    "label": "Major / Field of Study",
+    "required": true,
+    "section": "education",
+    "section_label": "School",
+    "section_order": 2,
+    "display_order": 12
+  },
+  {
+    "id": "level_of_study",
+    "type": "select",
+    "label": "Level of Study",
+    "required": true,
+    "section": "education",
+    "section_label": "School",
+    "section_order": 2,
+    "display_order": 13,
+    "options": [
+      "Less than Secondary / High School",
+      "Secondary / High School",
+      "Undergraduate University (2 year - community college or similar)",
+      "Undergraduate University (3+ year)",
+      "Graduate University (Masters, Professional, Doctoral, etc)",
+      "Code School / Bootcamp",
+      "Other Vocational / Trade Program or Apprenticeship",
+      "Post Doctorate",
+      "Other",
+      "I'm not currently a student",
+      "Prefer not to answer"
+    ]
+  },
+  {
+    "id": "graduation_year",
+    "type": "select",
+    "label": "Expected Graduation Year",
+    "required": true,
+    "section": "education",
+    "section_label": "School",
+    "section_order": 2,
+    "display_order": 14,
+    "options": [
+      "2027",
+      "2028",
+      "2029",
+      "2030",
+      "2031 or later",
+      "Already graduated"
+    ]
+  },
+  {
+    "id": "colorstack_member",
+    "type": "select",
+    "label": "Are you a ColorStack member?",
+    "required": true,
+    "section": "education",
+    "section_label": "School",
+    "section_order": 2,
+    "display_order": 15,
+    "options": [
+      "Yes, at TAMU",
+      "Yes, at another school",
+      "No, but I'd like to join",
+      "No"
+    ]
+  },
+  {
+    "id": "github",
+    "type": "text",
+    "label": "GitHub",
+    "required": false,
+    "section": "links",
+    "section_label": "Links & Profiles",
+    "section_order": 3,
+    "display_order": 16
+  },
+  {
+    "id": "linkedin",
+    "type": "text",
+    "label": "LinkedIn",
+    "required": false,
+    "section": "links",
+    "section_label": "Links & Profiles",
+    "section_order": 3,
+    "display_order": 17
+  },
+  {
+    "id": "website",
+    "type": "text",
+    "label": "Portfolio / Personal Website",
+    "required": false,
+    "section": "links",
+    "section_label": "Links & Profiles",
+    "section_order": 3,
+    "display_order": 18
+  },
+  {
+    "id": "hackathons_attended",
+    "type": "number",
+    "label": "How many hackathons have you attended?",
+    "required": true,
+    "section": "experience",
+    "section_label": "Experience & Teams",
+    "section_order": 4,
+    "display_order": 19,
+    "validation": {
+      "min": 0,
+      "max": 50
+    }
+  },
+  {
+    "id": "experience_level",
+    "type": "select",
+    "label": "How would you describe your coding experience?",
+    "required": true,
+    "section": "experience",
+    "section_label": "Experience & Teams",
+    "section_order": 4,
+    "display_order": 20,
+    "options": [
+      "Brand new — StackHack would be my first time building something",
+      "Beginner — I've done a class or a small project",
+      "Intermediate — I've built a few projects",
+      "Advanced — I build things regularly"
+    ]
+  },
+  {
+    "id": "track_interest",
+    "type": "select",
+    "label": "Which track are you most interested in?",
+    "required": true,
+    "section": "experience",
+    "section_label": "Experience & Teams",
+    "section_order": 4,
+    "display_order": 21,
+    "options": [
+      "Build for Impact",
+      "Build for ColorStack",
+      "Beginner Track",
+      "Not sure yet"
+    ]
+  },
+  {
+    "id": "has_team",
+    "type": "select",
+    "label": "Do you already have a team?",
+    "required": true,
+    "section": "experience",
+    "section_label": "Experience & Teams",
+    "section_order": 4,
+    "display_order": 22,
+    "options": [
+      "Yes",
+      "No, I'd like help finding one",
+      "No, I'd like to work solo"
+    ]
+  },
+  {
+    "id": "teammates",
+    "type": "textarea",
+    "label": "List your teammates' names and emails (teams are up to 4). Each teammate must apply on their own.",
+    "required": false,
+    "section": "experience",
+    "section_label": "Experience & Teams",
+    "section_order": 4,
+    "display_order": 23,
+    "validation": {
+      "show_if": "has_team=Yes",
+      "required_if": "has_team=Yes",
+      "maxLength": 500
+    }
+  },
+  {
+    "id": "heard_about",
+    "type": "select",
+    "label": "How did you hear about StackHack '27?",
+    "required": false,
+    "section": "experience",
+    "section_label": "Experience & Teams",
+    "section_order": 4,
+    "display_order": 24,
+    "options": [
+      "ColorStack (TAMU chapter)",
+      "ColorStack (national / Slack)",
+      "Instagram",
+      "LinkedIn",
+      "A friend",
+      "Class or professor",
+      "Flyer on campus",
+      "Other"
+    ]
+  },
+  {
+    "id": "saq_1",
+    "type": "textarea",
+    "label": "Why do you want to come to StackHack '27? (2–4 sentences)",
+    "required": true,
+    "section": "short_answers",
+    "section_label": "Short Answers",
+    "section_order": 5,
+    "display_order": 25,
+    "validation": {
+      "maxLength": 1000
+    }
+  },
+  {
+    "id": "saq_2",
+    "type": "textarea",
+    "label": "Tell us about something you've built, or something you'd like to build. It doesn't need to be finished or technical.",
+    "required": true,
+    "section": "short_answers",
+    "section_label": "Short Answers",
+    "section_order": 5,
+    "display_order": 26,
+    "validation": {
+      "maxLength": 1000
+    }
+  },
+  {
+    "id": "saq_3",
+    "type": "textarea",
+    "label": "What's one problem in your community that you think technology could help with?",
+    "required": true,
+    "section": "short_answers",
+    "section_label": "Short Answers",
+    "section_order": 5,
+    "display_order": 27,
+    "validation": {
+      "maxLength": 1000
+    }
+  },
+  {
+    "id": "shirt_size",
+    "type": "select",
+    "label": "T-Shirt Size (unisex)",
+    "required": true,
+    "section": "logistics",
+    "section_label": "Event Logistics",
+    "section_order": 6,
+    "display_order": 28,
+    "options": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ]
+  },
+  {
+    "id": "dietary_restrictions",
+    "type": "multi_select",
+    "label": "Dietary Restrictions",
+    "required": false,
+    "section": "logistics",
+    "section_label": "Event Logistics",
+    "section_order": 6,
+    "display_order": 29,
+    "options": [
+      "None",
+      "Vegetarian",
+      "Vegan",
+      "Halal",
+      "Kosher",
+      "Gluten-free",
+      "Dairy-free",
+      "Nut allergy",
+      "Shellfish allergy",
+      "Other"
+    ]
+  },
+  {
+    "id": "dietary_other",
+    "type": "text",
+    "label": "Other dietary needs or allergies we should know about",
+    "required": false,
+    "section": "logistics",
+    "section_label": "Event Logistics",
+    "section_order": 6,
+    "display_order": 30
+  },
+  {
+    "id": "accommodations",
+    "type": "textarea",
+    "label": "Do you need any accessibility accommodations to fully participate?",
+    "required": false,
+    "section": "logistics",
+    "section_label": "Event Logistics",
+    "section_order": 6,
+    "display_order": 31,
+    "validation": {
+      "maxLength": 1000
+    }
+  },
+  {
+    "id": "parking",
+    "type": "select",
+    "label": "Will you need a parking pass on campus?",
+    "required": false,
+    "section": "logistics",
+    "section_label": "Event Logistics",
+    "section_order": 6,
+    "display_order": 32,
+    "options": [
+      "Yes",
+      "No",
+      "Not sure"
+    ]
+  },
+  {
+    "id": "ack_mlh_coc",
+    "type": "checkbox",
+    "label": "I have read and agree to the [MLH Code of Conduct](https://mlh.io/code-of-conduct)",
+    "required": true,
+    "section": "agreements",
+    "section_label": "Agreements",
+    "section_order": 7,
+    "display_order": 33
+  },
+  {
+    "id": "ack_mlh_data_sharing",
+    "type": "checkbox",
+    "label": "I authorize you to share my application/registration information with Major League Hacking for event administration, ranking, and MLH administration in-line with the [MLH Privacy Policy](https://mlh.io/privacy). I further agree to the terms of both the [MLH Contest Terms and Conditions](https://github.com/MLH/mlh-policies/blob/main/contest-terms.md) and the [MLH Privacy Policy](https://mlh.io/privacy).",
+    "required": true,
+    "section": "agreements",
+    "section_label": "Agreements",
+    "section_order": 7,
+    "display_order": 34
+  },
+  {
+    "id": "opt_in_mlh_emails",
+    "type": "checkbox",
+    "label": "I authorize MLH to send me occasional emails about relevant events, career opportunities, and community announcements.",
+    "required": false,
+    "section": "agreements",
+    "section_label": "Agreements",
+    "section_order": 7,
+    "display_order": 35
+  },
+  {
+    "id": "ack_media_release",
+    "type": "checkbox",
+    "label": "I understand photos and video will be taken at StackHack '27 and may be used by TAMU ColorStack to promote the event.",
+    "required": true,
+    "section": "agreements",
+    "section_label": "Agreements",
+    "section_order": 7,
+    "display_order": 36
+  },
+  {
+    "id": "ack_accurate",
+    "type": "checkbox",
+    "label": "Everything in this application is accurate, and I understand acceptance is not guaranteed.",
+    "required": true,
+    "section": "agreements",
+    "section_label": "Agreements",
+    "section_order": 7,
+    "display_order": 37
+  }
+]

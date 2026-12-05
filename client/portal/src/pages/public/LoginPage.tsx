@@ -1,63 +1,38 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
-import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Navigate } from "react-router";
 import { createCode } from "supertokens-auth-react/recipe/passwordless";
 import { useSessionContext } from "supertokens-auth-react/recipe/session";
 import { redirectToThirdPartyLogin } from "supertokens-auth-react/recipe/thirdparty";
 
 import googleIcon from "@/assets/google_icon.webp";
-import mascots from "@/assets/mascots.webp";
-import sky from "@/assets/sky.webp";
-import wordmark from "@/assets/zero-day-wordmark.webp";
+import mark from "@/assets/stackhack-mark.webp";
 import { Button } from "@/components/ui/button";
+import { isGoogleAuthEnabled } from "@/shared/auth";
 import { checkEmailAuthMethod } from "@/shared/lib/api";
 
 import { fetchLegalConfig } from "./api";
+import { SkyBackdrop } from "./components/SkyBackdrop";
 import type { LegalConfig } from "./types";
 
 type LoginState = "email" | "sending" | "sent" | "error";
 
-// The marketing site's chamfer: top-left and bottom-right corners cut, in px so
-// the corners stay square at any width. A clip-path also clips focus rings, so
-// buttons draw focus as an inset shadow instead.
-const NOTCH =
-  "polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)";
-const NOTCH_SM =
-  "polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)";
-const NOTCH_LG =
-  "polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px)";
+const SITE_URL = "https://sh27.tamucolorstack.com";
 
 const BUTTON =
-  "h-14 w-full rounded-none text-[13px] font-medium tracking-[0.1em] uppercase focus-visible:ring-0 focus-visible:shadow-[inset_0_0_0_2px_#fff]";
+  "h-14 w-full rounded-full text-[15px] font-bold tracking-[0.02em] focus-visible:ring-2 focus-visible:ring-[#f0a500] focus-visible:ring-offset-2";
 
-const LEGAL_LINK = "login-sweep-link text-[#8b93a1]";
+const LEGAL_LINK = "font-medium text-[#6b0000] underline underline-offset-2";
 
-// The night sky from zeroday.hackutd.co behind a single card. The art is
-// portrait and fades to black below the stars, so it is pinned to the top and
-// the page's own black carries on underneath at any height. The art is
-// mirrored so the moon sits on the left, and from `lg` the card moves right to
-// leave the moon and the brightest clouds in view.
-function ZeroDayShell({ children }: { children: ReactNode }) {
+// StackHack sky behind a single cream card, matching the marketing site.
+function StackHackShell({ children }: { children: ReactNode }) {
   return (
-    <main className="zero-cursor font-satoshi relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden bg-black px-5 pt-20 pb-12 text-[#f4f2ff] sm:px-8 lg:items-end lg:px-[9%]">
-      <img
-        src={sky}
-        alt=""
-        aria-hidden
-        className="absolute inset-0 -z-10 size-full -scale-x-100 object-cover object-[60%_0%]"
-      />
-      <div aria-hidden className="star-field -z-10">
-        <span className="shooting-star" />
-      </div>
-      <div aria-hidden className="star-field star-field-reverse -z-10">
-        <span className="shooting-star [--star-delay:7s] [--star-top:12%]" />
-      </div>
-
+    <main className="font-satoshi relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pt-20 pb-12 text-[#3a0000] sm:px-8">
+      <SkyBackdrop />
       <a
-        href="https://zeroday.hackutd.co"
-        aria-label="Back to HackUTD Zero Day"
-        className="group absolute top-6 left-5 flex size-11 items-center justify-center bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white/25 focus-visible:shadow-[inset_0_0_0_2px_#fff] focus-visible:outline-none sm:left-8 lg:left-[9%]"
-        style={{ clipPath: NOTCH_SM }}
+        href={SITE_URL}
+        aria-label="Back to StackHack"
+        className="group absolute top-6 left-5 flex size-11 items-center justify-center rounded-full bg-white text-[#6b0000] shadow-[0_4px_0_#d9cbb6] transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#f0a500] focus-visible:outline-none sm:left-8"
       >
         <ArrowLeft
           aria-hidden
@@ -66,38 +41,23 @@ function ZeroDayShell({ children }: { children: ReactNode }) {
         />
       </a>
 
-      <div className="flex w-full max-w-[660px] flex-col items-center gap-6">
-        <img
-          src={wordmark}
-          alt="HackUTD's Zero Day"
-          className="w-[min(80%,360px)]"
-        />
+      <div className="flex w-full max-w-[520px] flex-col items-center gap-6">
+        <div className="flex items-center gap-3">
+          <img src={mark} alt="" aria-hidden className="w-[56px]" />
+          <span className="font-sage text-[34px] leading-none text-[#6b0000] uppercase">
+            Stack<span className="text-[#f0a500]">Hack</span>
+          </span>
+        </div>
 
-        <div
-          className="login-glow w-full"
-          style={{ "--notch": NOTCH_LG } as CSSProperties}
-        >
-          <div className="login-glow-card relative isolate flex flex-col justify-center overflow-hidden px-7 py-10 sm:px-14 sm:py-16 lg:min-h-[min(640px,70svh)]">
-            {/* The mascots peek up from the card's bottom-right corner, cut off
-              by its edge. Luminosity blending recolours them in the card's
-              violet, and the mask fades them out before they reach the form.
-              Only from `lg`, where the card is taller than its content and
-              leaves them room. */}
-            <img
-              src={mascots}
-              alt=""
-              aria-hidden
-              className="pointer-events-none absolute right-0 bottom-0 -z-10 hidden w-[60%] translate-x-[8%] translate-y-[14%] opacity-25 mix-blend-luminosity [mask-image:linear-gradient(to_top,black_35%,transparent_85%)] lg:block"
-            />
-            {children}
-          </div>
+        <div className="w-full rounded-[28px] bg-[#fbf4e8] px-7 py-10 text-center shadow-[0_10px_0_#d9cbb6,0_30px_50px_-20px_rgba(58,0,0,0.45)] sm:px-12 sm:py-12">
+          {children}
         </div>
 
         <a
           href="https://github.com/hackutd/harp"
           target="_blank"
           rel="noreferrer"
-          className="login-harp-link inline-flex items-center gap-1.5 text-[12px] tracking-[0.12em] text-[#b4b9c4] uppercase hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          className="inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.08em] text-[#3a0000]/70 uppercase hover:text-[#3a0000]"
         >
           Powered by HARP
           <ArrowUpRight aria-hidden className="size-3" />
@@ -109,18 +69,15 @@ function ZeroDayShell({ children }: { children: ReactNode }) {
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="text-[11px] tracking-[0.18em] text-[#dbc4ff] uppercase sm:text-[12px]">
+    <p className="mb-2 text-[12px] font-bold tracking-[0.16em] text-[#c98200] uppercase">
       {children}
     </p>
   );
 }
 
-// Hypik has no digits or punctuation, so headings passed here must be letters
-// and spaces only. It runs about 10px wide per px of size in caps, so the size
-// tracks the viewport to keep "Enter Zero Day" on one line inside the card.
 function Heading({ children }: { children: ReactNode }) {
   return (
-    <h1 className="font-hypik mt-3 text-[clamp(1.5rem,7vw,3.25rem)] leading-none tracking-[-0.02em] text-white uppercase">
+    <h1 className="font-sage text-[clamp(2rem,8vw,2.75rem)] text-balance leading-[0.95] text-[#6b0000] uppercase">
       {children}
     </h1>
   );
@@ -207,45 +164,41 @@ export default function Login() {
   // Email sent confirmation screen
   if (state === "sent") {
     return (
-      <ZeroDayShell>
-        <Mail aria-hidden className="size-6 text-[#dbc4ff]" />
+      <StackHackShell>
+        <Mail aria-hidden className="mx-auto size-7 text-[#f0a500]" />
         <div className="mt-6">
-          <Eyebrow>Link dispatched</Eyebrow>
+          <Eyebrow>Link sent</Eyebrow>
           <Heading>Check your inbox</Heading>
-          <p className="mt-4 text-[15px] leading-[1.7] text-[#8b93a1]">
+          <p className="mt-4 text-[16px] leading-[1.7] text-[#3a0000]/75">
             We sent a secure sign-in link to{" "}
-            <span className="font-medium break-all text-white">{email}</span>.
+            <span className="font-bold break-all text-[#6b0000]">{email}</span>.
             Open it within 15 minutes to enter the hacker portal.
           </p>
         </div>
 
         <Button
           type="button"
-          className={`${BUTTON} mt-8 bg-white/10 text-white hover:bg-white/20`}
-          style={{ clipPath: NOTCH }}
+          className={`${BUTTON} mt-8 border-2 border-[#6b0000] bg-white text-[#6b0000] hover:bg-[#fff8ed]`}
           onClick={handleReset}
         >
           Use a different email
         </Button>
-      </ZeroDayShell>
+      </StackHackShell>
     );
   }
 
   // Email input form
   return (
-    <ZeroDayShell>
-      <Eyebrow>Hacker access</Eyebrow>
-      <Heading>
-        Enter Zero <span className="text-[#7828ff]">Day</span>
-      </Heading>
-      <p className="mt-4 text-[15px] leading-[1.7] text-[#8b93a1]">
+    <StackHackShell>
+      <Heading>Register or sign in</Heading>
+      <p className="mx-auto mt-4 max-w-[340px] text-[16px] leading-[1.6] text-[#3a0000]/75">
         Sign in or create your hacker account with a secure magic link.
       </p>
 
       {state === "error" && error && (
         <p
           role="alert"
-          className="mt-6 border-l-2 border-[#ff6467] bg-[#ff6467]/10 px-4 py-3 text-[13px] leading-[1.6] text-[#ffc7c8]"
+          className="mt-6 rounded-[12px] border-l-4 text-left border-[#b3261e] bg-[#b3261e]/10 px-4 py-3 text-[14px] leading-[1.6] text-[#7a1a14]"
         >
           {error}
         </p>
@@ -254,7 +207,7 @@ export default function Login() {
       <form onSubmit={handleEmailSubmit} className="mt-8">
         <label
           htmlFor="email"
-          className="block text-[11px] tracking-[0.12em] text-[#8b93a1] uppercase"
+          className="block text-[12px] font-bold tracking-[0.1em] text-[#3a0000]/70 uppercase"
         >
           Email address
         </label>
@@ -268,12 +221,11 @@ export default function Login() {
           onChange={(e) => setEmail(e.target.value)}
           required
           disabled={state === "sending"}
-          className="mt-2 block h-14 w-full border-b border-white/15 bg-transparent text-[16px] text-white caret-[#dbc4ff] transition-colors placeholder:text-[#5a6270] hover:border-white/30 focus:border-[#7828ff] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-2 block h-14 w-full rounded-[14px] text-left border-2 border-[#e3d6c3] bg-white px-4 text-[16px] text-[#3a0000] caret-[#6b0000] transition-colors placeholder:text-[#3a0000]/35 hover:border-[#cdbb9f] focus:border-[#f0a500] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
         />
         <Button
           type="submit"
-          className={`${BUTTON} group mt-6 bg-[#7828ff] text-[#f2f2f2] hover:bg-[#7828ff]/90`}
-          style={{ clipPath: NOTCH }}
+          className={`${BUTTON} group mt-6 bg-[#6b0000] text-[#fbf4e8] shadow-[0_5px_0_#3a0000] hover:bg-[#8e1a12]`}
           disabled={!email}
           loading={state === "sending"}
         >
@@ -287,51 +239,41 @@ export default function Login() {
         </Button>
       </form>
 
-      {/* TODO: UI preview. The Google option is always shown for now. Before
-          shipping, restore the `isGoogleAuthEnabled` gate from
-          "@/shared/auth" (set by VITE_GOOGLE_AUTH_ENABLED=true in
-          client/portal/.env), or the button errors on click wherever Google
-          sign-in is not configured. */}
-      <div className="my-5 flex items-center gap-4 text-[11px] tracking-[0.12em] text-[#5a6270] uppercase">
-        <span className="h-px flex-1 bg-white/10" />
-        alternate route
-        <span className="h-px flex-1 bg-white/10" />
-      </div>
-      <Button
-        type="button"
-        className={`${BUTTON} bg-white/10 text-white hover:bg-white/20`}
-        style={{ clipPath: NOTCH }}
-        onClick={handleGoogleLogin}
-      >
-        <img src={googleIcon} alt="" className="size-4" />
-        Continue with Google
-      </Button>
+      {isGoogleAuthEnabled && (
+        <>
+          <div className="my-5 flex items-center gap-4 text-[12px] font-bold tracking-[0.1em] text-[#3a0000]/40 uppercase">
+            <span className="h-px flex-1 bg-[#3a0000]/15" />
+            or
+            <span className="h-px flex-1 bg-[#3a0000]/15" />
+          </div>
+          <Button
+            type="button"
+            className={`${BUTTON} border-2 border-[#e3d6c3] bg-white text-[#3a0000] hover:bg-[#fff8ed]`}
+            onClick={handleGoogleLogin}
+          >
+            <img src={googleIcon} alt="" className="size-4" />
+            Continue with Google
+          </Button>
+        </>
+      )}
 
-      {/* TODO: UI preview. The legal line is always shown for now, with dead
-          links until the Terms and Privacy Policy URLs are saved in the super
-          admin settings. Before shipping, restore the gate that hides it (and
-          each link) when no URL is configured. */}
-      <p className="mt-8 text-[12px] leading-[1.6] text-[#5a6270]">
-        By continuing, you agree to our{" "}
-        <a
-          href={legal?.terms_url || "#"}
-          target="_blank"
-          rel="noreferrer"
-          className={LEGAL_LINK}
-        >
-          Terms of Service
-        </a>{" "}
-        and{" "}
-        <a
-          href={legal?.privacy_policy_url || "#"}
-          target="_blank"
-          rel="noreferrer"
-          className={LEGAL_LINK}
-        >
-          Privacy Policy
-        </a>
-        .
-      </p>
-    </ZeroDayShell>
+      {(legal?.terms_url || legal?.privacy_policy_url) && (
+        <p className="mt-8 text-[13px] leading-[1.6] text-[#3a0000]/60">
+          By continuing, you agree to our{" "}
+          {legal?.terms_url && (
+            <a href={legal.terms_url} target="_blank" rel="noreferrer" className={LEGAL_LINK}>
+              Terms of Service
+            </a>
+          )}
+          {legal?.terms_url && legal?.privacy_policy_url && " and "}
+          {legal?.privacy_policy_url && (
+            <a href={legal.privacy_policy_url} target="_blank" rel="noreferrer" className={LEGAL_LINK}>
+              Privacy Policy
+            </a>
+          )}
+          .
+        </p>
+      )}
+    </StackHackShell>
   );
 }

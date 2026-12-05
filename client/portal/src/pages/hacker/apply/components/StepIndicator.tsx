@@ -19,13 +19,13 @@ export function StepIndicator({
         type="button"
         onClick={onBack}
         aria-label="Back"
-        className="-ml-2 flex size-9 items-center justify-center rounded-full text-black transition-transform hover:-translate-x-1"
+        className="-ml-2 flex size-9 items-center justify-center rounded-full text-[#6B0000] transition-transform hover:-translate-x-1"
       >
         <ChevronLeft className="size-5" strokeWidth={1.75} />
       </button>
       <div className="h-1 flex-1 overflow-hidden rounded-full bg-[#EDEDED]">
         <div
-          className="h-full rounded-full bg-black transition-all duration-300 ease-out"
+          className="h-full rounded-full bg-[#6B0000] transition-all duration-300 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>

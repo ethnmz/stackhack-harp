@@ -1,4 +1,4 @@
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, MessageSquare } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 
@@ -11,6 +11,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { renderLabel } from "@/shared/lib/schema-utils";
 
+import { EmptyState, HackerPage, PageHeader, Panel } from "../components/HackerUI";
 import { fetchFAQ } from "./api";
 import type { FAQ } from "./types";
 
@@ -36,51 +37,53 @@ export default function FAQPage() {
   }, []);
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-3 px-5 pt-4 pb-8 md:max-w-5xl md:flex-row md:items-start md:gap-2 md:px-8 md:pt-6">
+    <HackerPage>
       <button
         type="button"
         onClick={() => navigate("/app")}
-        aria-label="Back"
-        className="-ml-3 flex size-9 shrink-0 items-center justify-center rounded-full text-black transition-transform hover:-translate-x-1 md:-ml-10"
+        className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-[#2A1715]/60 transition-colors hover:text-[#6B0000]"
       >
-        <ChevronLeft className="size-5" strokeWidth={1.75} />
+        <ChevronLeft className="size-4" strokeWidth={2} />
+        Home
       </button>
+      <PageHeader
+        eyebrow="Help"
+        title="FAQ"
+        subtitle="Answers to common questions about the event."
+      />
 
-      <div className="min-w-0 flex-1">
-        <h1 className="text-2xl font-light tracking-tight text-black">FAQ</h1>
-        <p className="mt-1 text-sm font-light text-[#6B6B6B]">
-          Answers to common questions about the event.
-        </p>
-
-        {loading ? (
-          <div className="mt-6 space-y-3">
-            <Skeleton className="h-14 w-full rounded-lg" />
-            <Skeleton className="h-14 w-full rounded-lg" />
-            <Skeleton className="h-14 w-full rounded-lg" />
-          </div>
-        ) : faqs.length === 0 ? (
-          <p className="pt-12 text-center text-sm font-light text-[#8A8A8A]">
-            No FAQs yet. Check back soon.
-          </p>
-        ) : (
-          <Accordion type="single" collapsible className="mt-4">
-            {faqs.map((faq) => (
+      {loading ? (
+        <div className="space-y-3">
+          <Skeleton className="h-16 w-full rounded-2xl" />
+          <Skeleton className="h-16 w-full rounded-2xl" />
+          <Skeleton className="h-16 w-full rounded-2xl" />
+        </div>
+      ) : faqs.length === 0 ? (
+        <EmptyState
+          icon={<MessageSquare className="size-5" strokeWidth={1.75} />}
+          title="No questions yet"
+          body="Check back soon."
+        />
+      ) : (
+        <Panel className="px-5 md:px-6">
+          <Accordion type="single" collapsible>
+            {faqs.map((faq, n) => (
               <AccordionItem
                 key={faq.id}
                 value={faq.id}
-                className="border-[#E5E5E5]"
+                className={n === faqs.length - 1 ? "border-b-0" : "border-[#EFEBE5]"}
               >
-                <AccordionTrigger className="text-base font-normal text-black hover:no-underline">
+                <AccordionTrigger className="py-5 text-left text-[15px] font-semibold text-[#2A1715] hover:no-underline md:text-base">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-sm font-light whitespace-pre-line text-[#6B6B6B]">
+                <AccordionContent className="pb-5 text-[15px] leading-relaxed whitespace-pre-line text-[#2A1715]/65">
                   {renderLabel(faq.answer)}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
-        )}
-      </div>
-    </div>
+        </Panel>
+      )}
+    </HackerPage>
   );
 }

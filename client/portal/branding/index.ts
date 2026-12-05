@@ -20,27 +20,27 @@ export const branding = {
    * prompts, and as the fallback title on a push notification that arrives
    * without one.
    */
-  appName: "Zero Day Harp",
+  appName: "StackHack '27",
 
   /** Full name in the PWA manifest — shown on the install prompt. */
-  fullName: "Zero Day Harp",
+  fullName: "StackHack '27 Portal",
 
   /**
    * Home-screen label once installed. Kept short deliberately: most launchers
    * truncate past roughly 12 characters.
    */
-  shortName: "Zero Day Harp",
+  shortName: "StackHack",
 
   /** PWA manifest description, shown in some install UIs and app listings. */
   description:
-    "The official hacker portal for HackUTD 2026 Zero Day—applications, event access, schedules, and updates.",
+    "The hacker portal for StackHack '27, TAMU ColorStack's hackathon: applications, event access, schedules, and updates.",
 
   /**
    * Application name registered with SuperTokens. Appears in the subject and
    * body of magic-link sign-in emails, so it should read as something a
    * hacker recognises.
    */
-  authAppName: "Zero Day Harp",
+  authAppName: "StackHack '27",
 
   /**
    * Browser UI colour — Android's status bar and the PWA splash screen.
@@ -51,8 +51,15 @@ export const branding = {
    * the browser chrome rather than CSS, and support for modern colour
    * functions here is inconsistent.
    */
-  themeColor: "#020307",
+  themeColor: "#6b0000",
 
   /** Splash-screen background while the installed app starts up. */
-  backgroundColor: "#020307",
+  backgroundColor: "#fbf4e8",
+
+  /**
+   * Whether hackers can upload a resume on the application. StackHack does
+   * not collect resumes, so the uploader and the "Resume" summary row are
+   * hidden everywhere on the hacker side.
+   */
+  resumeUploads: false,
 } as const;

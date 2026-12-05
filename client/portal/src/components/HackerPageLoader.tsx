@@ -26,25 +26,25 @@ export function HackerPageLoader({
       role="status"
       className={cn(
         fullscreen &&
-          "hacker-zero-theme zero-hacker-surface min-h-svh text-white",
+          "hacker-zero-theme zero-hacker-surface min-h-svh text-[#2A1715]",
       )}
     >
       <div className="mx-auto max-w-2xl px-5 pt-4 pb-6 md:max-w-5xl md:px-8 md:pt-6">
         <HackerSkeletonStatus label="Portal" />
 
-        <div className="mt-4 rounded-xl border border-[#A857FF]/20 bg-[#0B0C15]/80 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-          <HackerSkeleton className="h-6 w-28 rounded-full bg-[#5900FF]/20" />
+        <div className="mt-4 rounded-xl border border-[#E6E1DA] bg-white p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]">
+          <HackerSkeleton className="h-6 w-28 rounded-full bg-[#6B0000]/20" />
           <HackerSkeleton className="mt-4 h-6 w-3/5" />
           <HackerSkeleton className="mt-3 h-3 w-2/5" />
           <HackerSkeleton className="mt-4 h-1 w-full rounded-full" />
-          <HackerSkeleton className="mt-5 h-9 w-32 rounded-full bg-[#5900FF]/20" />
+          <HackerSkeleton className="mt-5 h-9 w-32 rounded-full bg-[#6B0000]/20" />
         </div>
 
         <div className="mt-6 grid grid-cols-3 gap-3">
           {[...Array(3)].map((_, i) => (
             <div
               key={i}
-              className="rounded-lg border border-white/10 bg-[#0B0C15]/70 p-4"
+              className="rounded-lg border border-[#3A0000]/10 bg-white p-4"
             >
               <HackerSkeleton className="h-2.5 w-8" />
               <HackerSkeleton className="mt-3 h-7 w-12" />
@@ -58,7 +58,7 @@ export function HackerPageLoader({
           {[...Array(3)].map((_, i) => (
             <div
               key={i}
-              className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#0B0C15]/70 px-4 py-3.5"
+              className="flex items-center gap-3 rounded-lg border border-[#3A0000]/10 bg-white px-4 py-3.5"
             >
               <HackerSkeleton className="size-2 shrink-0 rounded-full" />
               <div className="min-w-0 flex-1">

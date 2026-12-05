@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"html/template"
 	"os"
+	"strings"
 	"time"
 
 	qrcode "github.com/skip2/go-qrcode"
@@ -112,7 +113,7 @@ func loadBrandImage() ([]byte, error) {
 		}
 		lastErr = err
 	}
-	return nil, fmt.Errorf("reading Zero Day email title image: %w", lastErr)
+	return nil, fmt.Errorf("reading email title image: %w", lastErr)
 }
 
 func magicLinkLifetime(duration time.Duration) string {
@@ -219,13 +220,19 @@ func decisionTemplate(decision Decision) (name, subjectFormat string, err error)
 }
 
 // renderTemplate reads, parses, and executes an embedded email template.
+// assetURL turns a path under the portal's public folder into an absolute URL
+// email clients can fetch, such as the heading web font.
+func assetURL(path string) string {
+	return strings.TrimRight(os.Getenv("APP_URL"), "/") + path
+}
+
 func renderTemplate(name string, data any) (string, error) {
 	raw, err := FS.ReadFile("template/" + name + ".html")
 	if err != nil {
 		return "", fmt.Errorf("reading %s template: %w", name, err)
 	}
 
-	tmpl, err := template.New(name).Parse(string(raw))
+	tmpl, err := template.New(name).Funcs(template.FuncMap{"asset": assetURL}).Parse(string(raw))
 	if err != nil {
 		return "", fmt.Errorf("parsing %s template: %w", name, err)
 	}

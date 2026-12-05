@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
  */
 export function AuthFlowSkeleton() {
   return (
-    <main className="zero-login relative isolate min-h-svh overflow-hidden bg-black text-white">
+    <main className="zero-login relative isolate min-h-svh overflow-hidden bg-[#FBF4E8] text-[#3A0000]">
       <div
         aria-hidden
         className="zero-login-grid pointer-events-none absolute inset-0"
@@ -19,8 +19,8 @@ export function AuthFlowSkeleton() {
         className="zero-login-scanlines pointer-events-none absolute inset-0 z-20"
       />
 
-      <div className="pointer-events-none absolute inset-x-5 top-5 z-30 flex items-center justify-between font-mono text-[9px] tracking-[0.28em] text-white/45 uppercase sm:inset-x-8 sm:text-[10px]">
-        <span>HackUTD // Secure portal</span>
+      <div className="pointer-events-none absolute inset-x-5 top-5 z-30 flex items-center justify-between font-mono text-[9px] tracking-[0.28em] text-[#3A0000]/45 uppercase sm:inset-x-8 sm:text-[10px]">
+        <span>StackHack // Hacker portal</span>
         <span>MMXXVI</span>
       </div>
 
@@ -32,17 +32,17 @@ export function AuthFlowSkeleton() {
         >
           <img
             src={zeroDayTitle}
-            alt="HackUTD Zero Day"
+            alt="StackHack"
             className="mx-auto mb-5 w-full max-w-[430px] object-contain"
           />
 
           <section className="zero-login-panel relative p-px">
             <div className="zero-login-panel-inner px-5 py-6 sm:px-8 sm:py-8">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <p className="font-mono text-[10px] tracking-[0.28em] text-[#21FFF0] uppercase">
+              <div className="flex items-center justify-between border-b border-[#3A0000]/10 pb-4">
+                <p className="font-mono text-[10px] tracking-[0.28em] text-[#B87700] uppercase">
                   Secure channel // Verifying
                 </p>
-                <span className="h-1.5 w-1.5 animate-pulse bg-[#21FFF0] shadow-[0_0_10px_#21FFF0]" />
+                <span className="h-1.5 w-1.5 animate-pulse bg-[#B87700] shadow-[0_0_10px_#B87700]" />
               </div>
 
               <div className="pt-6">
@@ -51,18 +51,18 @@ export function AuthFlowSkeleton() {
                 <Skeleton className="mt-3 h-2.5 w-2/5 rounded-none bg-white/[0.05]" />
               </div>
 
-              <div className="zero-scan-track my-6 h-px w-full overflow-hidden bg-white/10">
-                <div className="zero-scan-line h-px w-1/4 bg-[#21FFF0] shadow-[0_0_10px_#21FFF0]" />
+              <div className="zero-scan-track my-6 h-px w-full overflow-hidden bg-[#3A0000]/10">
+                <div className="zero-scan-line h-px w-1/4 bg-[#B87700] shadow-[0_0_10px_#B87700]" />
               </div>
 
               <div className="space-y-3">
-                <Skeleton className="zero-cut-button h-12 w-full bg-[#5900FF]/25" />
+                <Skeleton className="zero-cut-button h-12 w-full bg-[#6B0000]/25" />
                 <Skeleton className="zero-cut-button h-12 w-full bg-white/[0.05]" />
               </div>
             </div>
           </section>
 
-          <p className="mt-4 text-center font-mono text-[9px] tracking-[0.25em] text-white/25 uppercase">
+          <p className="mt-4 text-center font-mono text-[9px] tracking-[0.25em] text-[#3A0000]/25 uppercase">
             Zero Day Harp // Establishing session
           </p>
         </div>

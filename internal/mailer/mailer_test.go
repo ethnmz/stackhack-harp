@@ -19,14 +19,13 @@ func TestMagicLinkTemplateRenders(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, want := range []string{
-		"Zero Day",
+		`alt="StackHack"`,
 		"hacker@example.com",
 		"https://portal.test/auth/verify?token=abc123",
 		"cid:zero-day-title.webp",
-		`bgcolor="#0B0C15"`,
+		`bgcolor="#FBF4E8"`,
 		"15 minutes",
 		"HackUTD 2026",
-		"Powered by Harp",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("magic_link: missing %q", want)
@@ -77,11 +76,10 @@ func TestAllTemplatesShareZeroDayTheme(t *testing.T) {
 			}
 			for _, want := range []string{
 				"cid:" + brandImageContentID,
-				`bgcolor="#0B0C15"`,
+				`bgcolor="#FBF4E8"`,
 				`<meta name="color-scheme" content="light dark" />`,
 				`<meta name="supported-color-schemes" content="light dark" />`,
 				"HackUTD 2026",
-				"Powered by Harp",
 			} {
 				if !strings.Contains(out, want) {
 					t.Errorf("%s: missing %q", name, want)

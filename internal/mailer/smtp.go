@@ -3,6 +3,7 @@ package mailer
 import (
 	"bytes"
 	"fmt"
+	"os"
 	"time"
 
 	mail "github.com/wneessen/go-mail"
@@ -23,14 +24,18 @@ func NewSMTP(host string, port int, username, password, fromEmail, fromName, hac
 	}
 
 	// TLSMandatory covers real providers: STARTTLS on 587, implicit TLS on 465.
-	// A plaintext local catcher (e.g. Mailpit) would need TLSOpportunistic instead.
-	client, err := mail.NewClient(host,
+	// EMAIL_TLS=opportunistic drops TLS and auth for a local catcher such as Mailpit.
+	opts := []mail.Option{
 		mail.WithPort(port),
 		mail.WithSMTPAuth(mail.SMTPAuthAutoDiscover),
 		mail.WithUsername(username),
 		mail.WithPassword(password),
 		mail.WithTLSPortPolicy(mail.TLSMandatory),
-	)
+	}
+	if os.Getenv("EMAIL_TLS") == "opportunistic" {
+		opts = []mail.Option{mail.WithPort(port), mail.WithTLSPortPolicy(mail.TLSOpportunistic)}
+	}
+	client, err := mail.NewClient(host, opts...)
 	if err != nil {
 		return nil, fmt.Errorf("creating SMTP client: %w", err)
 	}
@@ -42,7 +47,7 @@ func NewSMTP(host string, port int, username, password, fromEmail, fromName, hac
 	}, nil
 }
 
-// send delivers a rendered HTML email to a single recipient. The Zero Day
+// send delivers a rendered HTML email to a single recipient. The event
 // title image every template references by Content-ID is embedded inline;
 // any further attachments are delivered as regular downloads.
 func (m *SMTPMailer) send(id Identity, toEmail, toName, subject, htmlBody string, attachments ...attachment) error {
@@ -62,7 +67,7 @@ func (m *SMTPMailer) send(id Identity, toEmail, toName, subject, htmlBody string
 	msg.SetBodyString(mail.TypeTextHTML, htmlBody)
 
 	if err := msg.EmbedReader(brandImageContentID, bytes.NewReader(brandImage), mail.WithFileContentType(brandImageContentType)); err != nil {
-		return fmt.Errorf("embedding Zero Day email title image: %w", err)
+		return fmt.Errorf("embedding email title image: %w", err)
 	}
 	for _, a := range attachments {
 		if err := msg.AttachReader(a.Filename, bytes.NewReader(a.Content), mail.WithFileContentType(mail.ContentType(a.ContentType))); err != nil {
@@ -90,7 +95,7 @@ func (m *SMTPMailer) SendMagicLinkEmail(toEmail, magicLink string, codeLifetime 
 		return err
 	}
 
-	return m.send(id, toEmail, toEmail, "Your Zero Day access link", htmlBody)
+	return m.send(id, toEmail, toEmail, fmt.Sprintf("Your %s sign-in link", id.HackathonName), htmlBody)
 }
 
 func (m *SMTPMailer) SendDecisionEmail(toEmail, toName string, decision Decision) error {

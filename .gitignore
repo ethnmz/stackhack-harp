@@ -54,3 +54,4 @@ lerna-debug.log*
 docs/swagger.json
 docs/swagger.yaml
 
+.env.stackhack

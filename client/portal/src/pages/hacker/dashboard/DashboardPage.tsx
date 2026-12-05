@@ -1,5 +1,12 @@
 import type { LucideIcon } from "lucide-react";
-import { BookOpen, ChevronRight, Mail, MessageSquare } from "lucide-react";
+import {
+  ArrowUpRight,
+  Bell,
+  BookOpen,
+  ChevronRight,
+  Mail,
+  MessageSquare,
+} from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
@@ -12,6 +19,14 @@ import { hackerLinkIcon } from "@/shared/lib/hacker-link-icons";
 import type { Application, HackerLink, NotificationFeedItem } from "@/types";
 
 import { ApplicationStatusCards } from "../components/ApplicationStatusCards";
+import { WarehouseWelcome } from "../components/warehouse/WarehouseWelcome";
+import {
+  HackerPage,
+  Panel,
+  PanelRow,
+  SectionTitle,
+  SeeAll,
+} from "../components/HackerUI";
 import { fetchHackerPackURL } from "../hacker-pack/api";
 import { getNotificationFeed } from "../notifications/api";
 import type { HackathonConfig } from "./api";
@@ -86,23 +101,23 @@ function dashboardStatus(application: Application | null): {
   if (!application)
     return {
       label: "Not started",
-      color: "border border-[#A857FF]/35 bg-[#5900FF]/25 text-[#D8C5FF]",
+      color: "border border-[#E6E1DA] bg-[#F4F1EC] text-[#2A1715]/70",
     };
   switch (application.status) {
     case "draft":
       return {
         label: "In progress",
-        color: "border border-[#21FFF0]/30 bg-[#21FFF0]/10 text-[#21FFF0]",
+        color: "border border-[#6B0000]/15 bg-[#6B0000]/5 text-[#6B0000]",
       };
     case "submitted":
       return {
         label: "Under review",
-        color: "border border-[#F62BE8]/30 bg-[#F62BE8]/10 text-[#FF8FF7]",
+        color: "border border-[#F0A500]/40 bg-[#F0A500]/15 text-[#7A4E00]",
       };
     default:
       return {
         label: "Decisions are out",
-        color: "bg-[#5900FF] text-white",
+        color: "bg-[#6B0000] text-white",
       };
   }
 }
@@ -226,7 +241,7 @@ export default function DashboardPage() {
   const status = applicationsClosed
     ? {
         label: "Applications closed",
-        color: "border border-white/15 bg-white/5 text-white/60",
+        color: "border border-[#3A0000]/15 bg-[#3A0000]/5 text-[#2A1715]/60",
       }
     : dashboardStatus(application);
   const statusSubtext = isDraft
@@ -274,184 +289,214 @@ export default function DashboardPage() {
     return <HackerPageLoader />;
   }
 
+  const firstName =
+    typeof application?.responses?.first_name === "string"
+      ? application.responses.first_name.trim()
+      : "";
+  const eventDate = parseDateOnly(config?.start_date ?? "");
+  const eventDateLabel = eventDate
+    ? eventDate.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      })
+    : null;
+
+  const linkRows = [
+    ...QUICK_LINKS.filter(
+      ({ to, label }) =>
+        (to !== "/app/hacker-pack" || hackerPackURL) &&
+        (label !== "Contact" || contactEmail),
+    ).map(({ label, icon, to }) => ({
+      key: label,
+      label,
+      Icon: icon,
+      to,
+      href: label === "Contact" ? `mailto:${contactEmail}` : undefined,
+      external: false,
+    })),
+    ...hackerLinks.map((link) => ({
+      key: link.id,
+      label: link.label,
+      Icon: hackerLinkIcon(link.icon),
+      to: undefined,
+      href: link.url,
+      external: true,
+    })),
+  ];
+
   return (
-    <div className="relative isolate mx-auto min-h-svh max-w-2xl px-5 pt-4 pb-6 text-white md:max-w-5xl md:px-8 md:pt-6">
+    <HackerPage wide>
       {/* Submit celebration: fires when the user was just redirected from submit */}
       {application && justSubmittedId === application.id && (
         <CelebrationEffect id={application.id} type="submit" />
       )}
 
+      <WarehouseWelcome
+        eyebrow={hackathonName}
+        title={firstName ? `Welcome, ${firstName}` : "Welcome, hacker"}
+        subtitle={
+          eventDateLabel
+            ? `${eventDateLabel}. Everything you need for the event lives here.`
+            : "Everything you need for the event lives here."
+        }
+        startsAt={eventDate ? eventDate.getTime() + 10 * 3_600_000 : null}
+      />
+
       {/* Once a decision exists the dashboard shows the full status card
-          cluster (decision, RSVP, travel) with its one-time celebration;
-          before that it keeps the neutral hackathon card. */}
+          cluster (decision, RSVP, travel); before that it keeps the
+          application card. */}
       {decided ? (
         <ApplicationStatusCards application={application} />
       ) : (
-        <div className="rounded-xl border border-[#A857FF]/25 bg-[#0B0C15]/92 bg-[radial-gradient(130%_130%_at_100%_100%,rgba(89,0,255,0.22),rgba(89,0,255,0)_58%)] p-5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_14px_34px_rgba(0,0,0,0.30)] backdrop-blur-xl">
-          <span
-            className={`inline-block rounded-full px-3 py-1 text-[11px] font-medium tracking-wide ${status.color}`}
-          >
-            {status.label}
-          </span>
-          <h1 className="mt-3 text-xl font-light tracking-tight">
-            {hackathonName}
-          </h1>
-          {applicationsClosed ? (
-            <p className="mt-1 text-sm font-light text-white/70">
-              The application portal is not currently accepting submissions.
-              Please check back later.
-              {application?.status === "draft" &&
-                " Your draft has been saved and will be here when applications reopen."}
-              {contactEmail && (
-                <>
-                  {" "}
-                  If you believe this is a mistake, reach out to{" "}
-                  <a
-                    href={`mailto:${contactEmail}`}
-                    onClick={handleCopyEmail}
-                    className="text-white underline underline-offset-2"
-                  >
-                    {contactEmail}
-                  </a>
-                  .
-                </>
-              )}
-            </p>
-          ) : (
-            <>
-              {statusSubtext && (
-                <p className="mt-1 text-sm font-light text-white/70">
-                  {statusSubtext}
+        <Panel className="overflow-hidden">
+          <div className="flex flex-col gap-5 p-5 md:flex-row md:items-center md:justify-between md:p-6">
+            <div className="min-w-0 flex-1">
+              <span
+                className={`inline-block rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide ${status.color}`}
+              >
+                {status.label}
+              </span>
+              <h2 className="font-sage mt-3 text-[22px] leading-tight text-[#6B0000] uppercase">
+                Your application
+              </h2>
+              {applicationsClosed ? (
+                <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#2A1715]/65">
+                  Applications aren&rsquo;t open yet. Check back soon.
+                  {application?.status === "draft" &&
+                    " Your draft is saved and will be here when they open."}
+                  {contactEmail && (
+                    <>
+                      {" "}
+                      Questions? Email{" "}
+                      <a
+                        href={`mailto:${contactEmail}`}
+                        onClick={handleCopyEmail}
+                        className="font-semibold text-[#6B0000] underline underline-offset-2"
+                      >
+                        {contactEmail}
+                      </a>
+                      .
+                    </>
+                  )}
                 </p>
+              ) : (
+                statusSubtext && (
+                  <p className="mt-1.5 text-sm text-[#2A1715]/65">
+                    {statusSubtext}
+                  </p>
+                )
               )}
-              {isDraft && (
-                <div className="mt-3 h-1 w-full rounded-full bg-white/10">
+              {!applicationsClosed && isDraft && (
+                <div className="mt-4 h-2 w-full max-w-md overflow-hidden rounded-full bg-[#EFEBE5]">
                   <div
-                    className="h-1 rounded-full bg-[#21FFF0] shadow-[0_0_10px_rgba(33,255,240,0.65)] transition-all"
+                    className="h-2 rounded-full bg-[#F0A500] transition-all"
                     style={{ width: `${percent}%` }}
                   />
                 </div>
               )}
+            </div>
+            {!applicationsClosed && (
               <Link
                 to={isDraft ? "/app/apply" : "/app/application"}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#5900FF] px-5 py-2 text-sm font-medium text-white shadow-[0_0_20px_rgba(89,0,255,0.28)] transition-colors hover:bg-[#6D1CFF] active:scale-[0.98]"
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 self-start rounded-full bg-[#6B0000] px-6 text-sm font-semibold text-[#FBF4E8] shadow-[0_4px_0_#3A0000] transition-transform hover:-translate-y-px active:translate-y-0.5 active:shadow-[0_2px_0_#3A0000] md:self-center"
               >
-                {isDraft ? "Continue" : "View submission"}
-                <ChevronRight className="size-4" strokeWidth={1.75} />
+                {isDraft ? (percent > 0 ? "Continue application" : "Start application") : "View submission"}
+                <ChevronRight className="size-4" strokeWidth={2} />
               </Link>
-            </>
-          )}
-        </div>
+            )}
+          </div>
+        </Panel>
       )}
 
-      {/* Important dates */}
-      <section className={dates.length > 0 ? "mt-5" : "hidden"}>
-        <div className="mb-2.5 flex items-center justify-between">
-          <h2 className="text-lg font-medium text-white">Important dates</h2>
-          <Link
-            to="/app/schedule"
-            className="text-sm font-light text-[#21FFF0]/70 transition-colors hover:text-[#21FFF0]"
-          >
-            See all
-          </Link>
-        </div>
-        <div className="grid grid-cols-3 gap-3">
-          {dates.map((d) => (
-            <div
-              key={d.label}
-              className="rounded-lg border border-white/10 bg-[#0B0C15]/80 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
-            >
-              <p className="text-[11px] font-medium tracking-widest text-[#F62BE8] uppercase">
-                {d.month}
-              </p>
-              <p className="mt-1 text-2xl font-semibold text-white">{d.day}</p>
-              <p className="mt-1 text-xs font-light text-white/45">{d.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <div className="mt-8 grid gap-8 md:grid-cols-[1.4fr_1fr]">
+        {/* Updates */}
+        <section>
+          <SectionTitle action={<SeeAll to="/app/notifications" />}>
+            Updates
+          </SectionTitle>
+          <Panel className="divide-y divide-[#EFEBE5]">
+            {notifications.map((n) => (
+              <PanelRow
+                key={n.title}
+                icon={<Bell className="size-[18px]" strokeWidth={1.75} />}
+                title={n.title}
+                description={n.body}
+              />
+            ))}
+          </Panel>
+        </section>
 
-      {/* Notifications */}
-      <section className="mt-5">
-        <div className="mb-2.5 flex items-center justify-between">
-          <h2 className="text-lg font-medium text-white">Notifications</h2>
-          <Link
-            to="/app/notifications"
-            className="text-sm font-light text-[#21FFF0]/70 transition-colors hover:text-[#21FFF0]"
-          >
-            See all
-          </Link>
-        </div>
-        <div className="space-y-3">
-          {notifications.map((n) => (
-            <div
-              key={n.title}
-              className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#0B0C15]/80 px-4 py-3.5"
-            >
-              <span className="size-2 shrink-0 rounded-full bg-[#5900FF]" />
-              <div>
-                <p className="text-sm font-normal text-white">{n.title}</p>
-                <p className="mt-0.5 text-xs font-light text-white/45">
-                  {n.body}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+        <div className="space-y-8">
+          {/* Key dates */}
+          {dates.length > 0 && (
+            <section>
+              <SectionTitle action={<SeeAll to="/app/schedule" />}>
+                Key dates
+              </SectionTitle>
+              <Panel className="divide-y divide-[#EFEBE5]">
+                {dates.map((d) => (
+                  <div key={d.label} className="flex items-center gap-4 px-4 py-3.5 md:px-5">
+                    <div className="flex w-12 shrink-0 flex-col items-center rounded-xl bg-[#F4F1EC] py-1.5">
+                      <span className="text-[10px] font-bold tracking-widest text-[#8C8079] uppercase">
+                        {d.month}
+                      </span>
+                      <span className="font-sage text-xl leading-none text-[#6B0000]">
+                        {d.day}
+                      </span>
+                    </div>
+                    <p className="text-[15px] font-semibold text-[#2A1715]">
+                      {d.label === "App due" ? "Applications due" : d.label === "Kickoff" ? "Hacking day" : d.label}
+                    </p>
+                  </div>
+                ))}
+              </Panel>
+            </section>
+          )}
 
-      {/* Quick links */}
-      <section className="mt-5 grid grid-cols-3 gap-3">
-        {QUICK_LINKS.filter(
-          ({ to, label }) =>
-            (to !== "/app/hacker-pack" || hackerPackURL) &&
-            (label !== "Contact" || contactEmail),
-        ).map(({ label, icon: Icon, to }) => {
-          const href =
-            label === "Contact" ? `mailto:${contactEmail}` : undefined;
-          const className =
-            "flex flex-col items-start gap-2 rounded-lg border border-white/10 bg-[#0B0C15]/80 p-4 transition-colors hover:border-[#21FFF0]/35 hover:bg-[#10121D] active:scale-[0.98]";
-          const content = (
-            <>
-              <Icon className="size-5 text-[#21FFF0]" strokeWidth={1.5} />
-              <span className="text-sm font-normal text-white">{label}</span>
-            </>
-          );
-          return to ? (
-            <Link key={label} to={to} className={className}>
-              {content}
-            </Link>
-          ) : (
-            <a
-              key={label}
-              href={href}
-              onClick={
-                href?.startsWith("mailto:") ? handleCopyEmail : undefined
-              }
-              className={className}
-            >
-              {content}
-            </a>
-          );
-        })}
-        {hackerLinks.map((link) => {
-          const Icon = hackerLinkIcon(link.icon);
-          return (
-            <a
-              key={link.id}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col items-start gap-2 rounded-lg border border-white/10 bg-[#0B0C15]/80 p-4 transition-colors hover:border-[#F62BE8]/35 hover:bg-[#10121D] active:scale-[0.98]"
-            >
-              <Icon className="size-5 text-[#F62BE8]" strokeWidth={1.5} />
-              <span className="text-sm font-normal text-white">
-                {link.label}
-              </span>
-            </a>
-          );
-        })}
-      </section>
-    </div>
+          {/* Quick links */}
+          {linkRows.length > 0 && (
+            <section>
+              <SectionTitle>Quick links</SectionTitle>
+              <Panel className="divide-y divide-[#EFEBE5] overflow-hidden">
+                {linkRows.map(({ key, label, Icon, to, href, external }) => {
+                  const row = (
+                    <PanelRow
+                      icon={<Icon className="size-[18px]" strokeWidth={1.75} />}
+                      title={label}
+                      trailing={
+                        external ? (
+                          <ArrowUpRight className="size-4 text-[#2A1715]/35" />
+                        ) : (
+                          <ChevronRight className="size-4 text-[#2A1715]/35" />
+                        )
+                      }
+                      className="transition-colors hover:bg-[#F7F5F2]"
+                    />
+                  );
+                  return to ? (
+                    <Link key={key} to={to} className="block">
+                      {row}
+                    </Link>
+                  ) : (
+                    <a
+                      key={key}
+                      href={href}
+                      className="block"
+                      {...(external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : { onClick: handleCopyEmail })}
+                    >
+                      {row}
+                    </a>
+                  );
+                })}
+              </Panel>
+            </section>
+          )}
+        </div>
+      </div>
+    </HackerPage>
   );
 }

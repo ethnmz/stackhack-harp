@@ -8,12 +8,15 @@ import { PushPromptHost } from "@/components/PushPromptHost";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarHeader,
   SidebarInset,
   SidebarProvider,
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { NavSection, NavUser } from "@/pages/admin/_shared";
+import mark from "@/assets/stackhack-mark.webp";
+import { WarehouseBackdrop } from "@/pages/hacker/components/warehouse/WarehouseBackdrop";
 import { cn } from "@/shared/lib/utils";
 import { useUserStore } from "@/shared/stores";
 
@@ -65,10 +68,19 @@ function HackerSidebar() {
   return (
     <Sidebar
       collapsible="icon"
-      className="hacker-zero-sidebar hidden border-white/10 md:flex"
+      variant="inset"
+      className="hacker-zero-sidebar hidden md:flex"
     >
       <SidebarHeader>
-        <NavUser user={userData} />
+        <a
+          href="/app"
+          className="flex items-center gap-2.5 px-2 py-1.5 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
+        >
+          <img src={mark} alt="" aria-hidden className="size-8 shrink-0" />
+          <span className="font-sage text-[19px] leading-none text-[#6B0000] uppercase group-data-[collapsible=icon]:hidden">
+            Stack<span className="text-[#F0A500]">Hack</span>
+          </span>
+        </a>
       </SidebarHeader>
       <SidebarContent>
         <NavSection
@@ -77,6 +89,9 @@ function HackerSidebar() {
           currentPath={location.pathname}
         />
       </SidebarContent>
+      <SidebarFooter>
+        <NavUser user={userData} />
+      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   );
@@ -101,7 +116,8 @@ export default function HackerLayout() {
   }, []);
 
   return (
-    <SidebarProvider className="hacker-zero-theme min-h-svh bg-[#030409] text-white">
+    <SidebarProvider className="hacker-zero-theme isolate min-h-svh bg-transparent text-[#2A1715]">
+      <WarehouseBackdrop />
       {/* Onboarding prompts live here, not in providers.tsx, so they never
           appear on the admin portal or the public auth pages. */}
       <InstallPromptHost />
@@ -111,8 +127,9 @@ export default function HackerLayout() {
       {/* Page content */}
       <SidebarInset
         className={cn(
-          "zero-hacker-surface bg-[#030409]",
+          "zero-hacker-surface bg-transparent md:shadow-none",
           hideMobileNav ? "pb-0" : "pb-24 md:pb-0",
+          "md:pb-32",
         )}
       >
         <div key={location.pathname} className="animate-page-enter">
@@ -129,13 +146,13 @@ export default function HackerLayout() {
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <nav
-          className="relative flex rounded-full bg-black/80 shadow-[0_2px_16px_rgba(0,0,0,0.18)] backdrop-blur-sm"
+          className="relative flex rounded-full bg-[#6B0000] shadow-[0_6px_0_#3A0000,0_14px_24px_-10px_rgba(58,0,0,0.5)] backdrop-blur-sm"
           style={{ padding: `${BOTTOM_NAV_PAD}rem` }}
         >
           {hasActive && (
             <span
               aria-hidden
-              className="pointer-events-none absolute rounded-full bg-white/15 transition-all duration-300 ease-out"
+              className="pointer-events-none absolute rounded-full bg-[#FBF4E8] transition-all duration-300 ease-out"
               style={{
                 top: `${BOTTOM_NAV_PAD}rem`,
                 bottom: `${BOTTOM_NAV_PAD}rem`,
@@ -152,7 +169,7 @@ export default function HackerLayout() {
               className={({ isActive }) =>
                 cn(
                   "relative z-10 flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-1.5 transition-colors active:scale-[0.98]",
-                  isActive ? "text-white" : "text-white/60",
+                  isActive ? "text-[#6B0000]" : "text-[#FBF4E8]/75",
                 )
               }
             >

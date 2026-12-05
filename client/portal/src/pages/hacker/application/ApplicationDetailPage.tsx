@@ -66,7 +66,7 @@ export default function ApplicationDetailPage() {
   const resumeSectionId = resolveResumeSectionId(schema);
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-3 px-5 pt-4 pb-8 md:max-w-5xl md:flex-row md:items-start md:gap-2 md:px-8">
+    <div className="hacker-sheet mt-4 mb-10 max-md:mx-3 md:mt-[72px] mx-auto flex max-w-2xl flex-col gap-3 px-5 pb-8 pt-6 md:pt-8 md:max-w-5xl md:flex-row md:items-start md:gap-2 md:px-8">
       <button
         type="button"
         onClick={() => navigate("/app")}

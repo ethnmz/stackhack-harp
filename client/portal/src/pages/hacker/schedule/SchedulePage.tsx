@@ -1,11 +1,9 @@
-import { format } from "date-fns";
 import {
-  ChevronUp,
+  CalendarDays,
+  ChevronDown,
   Clock,
   MapPin,
   SlidersHorizontal,
-  Tag,
-  X,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
@@ -16,41 +14,24 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getLocalParts, getLocalTimeZoneLabel } from "@/shared/lib/datetime";
+import { getLocalTimeZoneLabel } from "@/shared/lib/datetime";
 import {
   FALLBACK_TAG_COLOR,
   TAG_COLORS,
   tagColor,
-  withAlpha,
 } from "@/shared/lib/schedule-colors";
 import { cn } from "@/shared/lib/utils";
 import type { ScheduleItem } from "@/types";
 
+import { EmptyState, HackerPage, PageHeader } from "../components/HackerUI";
 import { getSchedule, getScheduleDateRange } from "./api";
 import { ScheduleTipHost } from "./components/ScheduleTipHost";
 import {
   type DayEvent,
   enumerateDays,
-  formatClock,
-  formatHourLabel,
-  formatMonthTitle,
-  HOURS_IN_DAY,
-  layoutDayEvents,
-  type PositionedEvent,
   type ScheduleDay,
   toDayEvent,
 } from "./utils";
-
-const HOUR_PX = 56;
-const GRID_HEIGHT = HOURS_IN_DAY * HOUR_PX;
-const MIN_EVENT_PX = 24;
-
-// Hour separators drawn at the *bottom* of each cell rather than the top, so
-// the first line lands one hour down instead of at y=0 — the sticky header's
-// bottom border already provides the top boundary, and drawing over it would
-// make the very top line read as double-thick.
-const GRID_LINE_COLOR = "rgba(33, 255, 240, 0.1)";
-const HOUR_LINES = `repeating-linear-gradient(to bottom, transparent 0, transparent ${HOUR_PX - 1}px, ${GRID_LINE_COLOR} ${HOUR_PX - 1}px, ${GRID_LINE_COLOR} ${HOUR_PX}px)`;
 
 const FILTER_OPTIONS = [
   ...Object.entries(TAG_COLORS).map(([key, color]) => ({ key, ...color })),
@@ -64,16 +45,7 @@ function eventFilterKey(item: ScheduleItem): string {
   return "other";
 }
 
-/** Estimated card height used to keep the details card inside the grid. */
-const DETAIL_CARD_CLAMP_PX = 280;
-
-const CARD_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
-  weekday: "short",
-  month: "short",
-  day: "numeric",
-});
-
-/** "12:30 PM" from Central minutes-of-day. */
+/** "12:30 PM" from minutes-of-day. */
 function formatMinutesClock(totalMinutes: number): string {
   const hour = Math.floor(totalMinutes / 60) % 24;
   const minute = totalMinutes % 60;
@@ -91,108 +63,24 @@ function formatDuration(minutes: number): string {
   return `${mins}min`;
 }
 
-/** Notion-style details card body, shared by the desktop and mobile shells. */
-function EventDetailsCard({
-  positioned,
-  onClose,
-}: {
-  positioned: PositionedEvent;
-  onClose: () => void;
-}) {
-  const { item, startMin, endMin } = positioned;
-  const color = tagColor(item.tags ?? []);
-  const start = new Date(item.start_time);
-  const dateLabel = Number.isNaN(start.getTime())
-    ? ""
-    : CARD_DATE_FORMATTER.format(start);
+const DAY_FORMAT = new Intl.DateTimeFormat("en-US", { weekday: "long" });
+const DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  day: "numeric",
+});
 
-  return (
-    <>
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-[#9B9B9B]">Event</span>
-        <button
-          type="button"
-          aria-label="Close event details"
-          onClick={onClose}
-          className="flex size-6 items-center justify-center rounded-md text-[#9B9B9B] transition-colors hover:bg-[#F2F2F2] hover:text-black"
-        >
-          <X className="size-3.5" strokeWidth={2} />
-        </button>
-      </div>
-
-      {/* Title */}
-      <h2 className="mt-1 text-[15px] leading-snug font-medium text-black">
-        {item.event_name}
-      </h2>
-
-      {/* Time */}
-      <div className="mt-2.5 border-t border-[#F0F0F0] pt-2.5">
-        <div className="flex items-center gap-2.5">
-          <Clock className="size-3.5 shrink-0 text-[#B4B4B4]" strokeWidth={2} />
-          <p className="text-[13px] text-black tabular-nums">
-            {formatMinutesClock(startMin)}
-            <span className="mx-1.5 text-[#B4B4B4]">→</span>
-            {formatMinutesClock(endMin)}
-            <span className="ml-2 text-[#9B9B9B]">
-              {formatDuration(endMin - startMin)}
-            </span>
-          </p>
-        </div>
-        {dateLabel && (
-          <p className="mt-1 pl-6 text-[13px] text-black">{dateLabel}</p>
-        )}
-      </div>
-
-      {/* Location + tag */}
-      <div className="mt-2.5 space-y-2 border-t border-[#F0F0F0] pt-2.5">
-        <div className="flex items-center gap-2.5">
-          <MapPin
-            className="size-3.5 shrink-0 text-[#B4B4B4]"
-            strokeWidth={2}
-          />
-          {item.location ? (
-            <p className="text-[13px] text-black">{item.location}</p>
-          ) : (
-            <p className="text-[13px] text-[#B4B4B4]">Location</p>
-          )}
-        </div>
-        <div className="flex items-center gap-2.5">
-          <Tag className="size-3.5 shrink-0 text-[#B4B4B4]" strokeWidth={2} />
-          <p className="flex items-center gap-2 text-[13px] text-black">
-            <span
-              className="size-2.5 rounded-[3px]"
-              style={{ backgroundColor: color.color }}
-            />
-            {color.label}
-          </p>
-        </div>
-      </div>
-
-      {/* Description */}
-      <div className="mt-2.5 border-t border-[#F0F0F0] pt-2.5">
-        {item.description ? (
-          <p className="text-[13px] leading-relaxed whitespace-pre-line text-[#3D3D3D]">
-            {item.description}
-          </p>
-        ) : (
-          <p className="text-[13px] text-[#B4B4B4]">Description</p>
-        )}
-      </div>
-    </>
-  );
-}
-
+/**
+ * Agenda view (after Luma and Time2book on Mobbin): one section per event day,
+ * each event a row with its time on the left and details that expand in place.
+ */
 export default function SchedulePage() {
   const [items, setItems] = useState<ScheduleItem[]>([]);
   const [startDate, setStartDate] = useState<string | null>(null);
   const [endDate, setEndDate] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedTags, setSelectedTags] = useState<Set<string>>(new Set());
-  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
-  const [filterOpen, setFilterOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [now, setNow] = useState(() => new Date());
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
     const controller = new AbortController();
@@ -202,7 +90,6 @@ export default function SchedulePage() {
         getSchedule(controller.signal),
       ]);
       if (controller.signal.aborted) return;
-
       if (rangeRes.status === 200 && rangeRes.data) {
         setStartDate(rangeRes.data.start_date);
         setEndDate(rangeRes.data.end_date);
@@ -217,99 +104,36 @@ export default function SchedulePage() {
   }, []);
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 60_000);
+    const timer = setInterval(() => setNow(Date.now()), 60_000);
     return () => clearInterval(timer);
   }, []);
 
-  // Fade the pinned filter button once the grid has been scrolled into.
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Day columns come straight from the admin-configured hackathon dates.
   const days = useMemo<ScheduleDay[]>(
     () => enumerateDays(startDate, endDate),
     [startDate, endDate],
   );
 
-  // Bucket visible events onto their Central-time day, then lay out overlaps.
   const eventsByDay = useMemo(() => {
-    const buckets = new Map<string, PositionedEvent[]>();
-    const raw = new Map<string, DayEvent[]>();
-
+    const buckets = new Map<string, DayEvent[]>();
     for (const item of items) {
       if (selectedTags.size > 0 && !selectedTags.has(eventFilterKey(item))) {
         continue;
       }
       const placed = toDayEvent(item);
       if (!placed) continue;
-      const list = raw.get(placed.dateKey) ?? [];
+      const list = buckets.get(placed.dateKey) ?? [];
       list.push(placed.event);
-      raw.set(placed.dateKey, list);
+      buckets.set(placed.dateKey, list);
     }
-
-    for (const [dateKey, list] of raw) {
-      buckets.set(dateKey, layoutDayEvents(list));
+    for (const list of buckets.values()) {
+      list.sort((a, b) => a.startMin - b.startMin || a.endMin - b.endMin);
     }
     return buckets;
   }, [items, selectedTags]);
 
-  // Resolve the selected event to its positioned block + day column. Falls out
-  // automatically (card closes) if a filter change hides the selected event.
-  // Plain derivation — the React Compiler memoizes this for us.
-  let selectedEvent: {
-    positioned: PositionedEvent;
-    dayIndex: number;
-  } | null = null;
-  if (selectedEventId) {
-    for (let dayIndex = 0; dayIndex < days.length; dayIndex++) {
-      const dayEvents = eventsByDay.get(days[dayIndex].dateKey) ?? [];
-      const positioned = dayEvents.find((p) => p.item.id === selectedEventId);
-      if (positioned) {
-        selectedEvent = { positioned, dayIndex };
-        break;
-      }
-    }
-  }
-
-  // Escape or clicking anywhere outside closes the details view. Event blocks
-  // are excluded so their own click handler owns select/toggle — otherwise the
-  // pointerdown-close re-renders before the click fires and re-selects.
-  useEffect(() => {
-    if (!selectedEventId) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedEventId(null);
-    };
-    const onPointerDown = (event: PointerEvent) => {
-      const target = event.target as Element | null;
-      if (target?.closest("[data-event-card],[data-event-block]")) return;
-      setSelectedEventId(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("pointerdown", onPointerDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("pointerdown", onPointerDown);
-    };
-  }, [selectedEventId]);
-
-  const nowParts = useMemo(() => getLocalParts(now), [now]);
-  const localTimeZone = useMemo(() => getLocalTimeZoneLabel(), []);
-  const todayIndex = useMemo(
-    () => days.findIndex((day) => day.dateKey === nowParts.dateKey),
-    [days, nowParts.dateKey],
-  );
-  const nowTop = ((nowParts.hour * 60 + nowParts.minute) / 60) * HOUR_PX;
-  // Always show the now-line — its position is based on the current time of day,
-  // so it stays valid even when today falls outside the hackathon date range.
-  const showNow = true;
-
-  const hours = useMemo(
-    () => Array.from({ length: HOURS_IN_DAY }, (_, hour) => hour),
-    [],
+  const timeZone = useMemo(() => getLocalTimeZoneLabel().abbrev || "your local time", []);
+  const visibleDays = days.filter(
+    (day) => (eventsByDay.get(day.dateKey)?.length ?? 0) > 0,
   );
 
   const toggleTag = (key: string) => {
@@ -321,368 +145,195 @@ export default function SchedulePage() {
     });
   };
 
+  const filter = (
+    <Popover>
+      <PopoverTrigger asChild>
+        <button
+          type="button"
+          aria-label="Filter events"
+          className={cn(
+            "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors",
+            selectedTags.size > 0
+              ? "border-[#6B0000] bg-[#6B0000] text-[#FBF4E8]"
+              : "border-[#E6E1DA] bg-white text-[#2A1715] hover:border-[#6B0000]/30",
+          )}
+        >
+          <SlidersHorizontal className="size-4" strokeWidth={2} />
+          {selectedTags.size > 0 ? `Filter · ${selectedTags.size}` : "Filter"}
+        </button>
+      </PopoverTrigger>
+      <PopoverContent
+        align="end"
+        className="w-60 rounded-2xl border border-[#E6E1DA] bg-white p-1.5 text-[#2A1715]"
+      >
+        {FILTER_OPTIONS.map(({ key, label, color }) => (
+          <label
+            key={key}
+            className="flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[#F4F1EC]"
+          >
+            <span className="flex items-center gap-3">
+              <span
+                className="size-3 rounded-full"
+                style={{ backgroundColor: color }}
+              />
+              <span className="text-sm font-medium">{label}</span>
+            </span>
+            <Checkbox
+              checked={selectedTags.has(key)}
+              onCheckedChange={() => toggleTag(key)}
+              aria-label={`Filter by ${label}`}
+            />
+          </label>
+        ))}
+      </PopoverContent>
+    </Popover>
+  );
+
   return (
-    <div className="mx-auto max-w-2xl px-5 pt-6 pb-8 md:max-w-5xl md:px-8 md:pt-10">
+    <HackerPage>
       <ScheduleTipHost ready={!loading && items.length > 0} />
 
-      {/* Header */}
-      <div className="flex items-center">
-        <h1 className="text-[26px] leading-none font-light tracking-tight text-black">
-          {days.length > 0 ? formatMonthTitle(days) : "Schedule"}
-        </h1>
-      </div>
-
-      {/* Pinned filter toggle — stays reachable while scrolling the grid, and
-          fades to translucent once the schedule has been scrolled into. The
-          wrapper mirrors the page container so the button lines up on the right. */}
-      <div className="pointer-events-none fixed inset-x-0 top-6 z-50 md:top-10">
-        <div className="mx-auto flex max-w-2xl justify-end px-5 md:max-w-5xl md:px-8">
-          <Popover open={filterOpen} onOpenChange={setFilterOpen}>
-            <PopoverTrigger asChild>
-              <button
-                type="button"
-                aria-label="Filter events"
-                className={cn(
-                  "pointer-events-auto flex size-10 items-center justify-center rounded-full bg-[#101321] text-[#21FFF0] shadow-[0_0_0_1px_rgba(33,255,240,0.18),0_8px_24px_rgba(0,0,0,0.35)] transition-all duration-200 hover:bg-[#171A2C] hover:shadow-[0_0_0_1px_rgba(33,255,240,0.45),0_0_20px_rgba(33,255,240,0.12)]",
-                  scrolled && !filterOpen
-                    ? "opacity-55 hover:opacity-100"
-                    : "opacity-100",
-                )}
-              >
-                {filterOpen ? (
-                  <ChevronUp className="size-4.5" strokeWidth={1.75} />
-                ) : (
-                  <SlidersHorizontal className="size-4.5" strokeWidth={1.75} />
-                )}
-              </button>
-            </PopoverTrigger>
-            <PopoverContent
-              align="end"
-              className="pointer-events-auto w-56 rounded-2xl border border-white/15 !bg-[#292B35] p-1.5 text-white shadow-[0_18px_45px_rgba(0,0,0,0.48)]"
-            >
-              {FILTER_OPTIONS.map(({ key, label, color }) => (
-                <label
-                  key={key}
-                  className="flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/10"
-                >
-                  <span className="flex items-center gap-3">
-                    <span
-                      className="size-4 rounded"
-                      style={{ backgroundColor: color }}
-                    />
-                    <span className="text-sm font-light">{label}</span>
-                  </span>
-                  <Checkbox
-                    checked={selectedTags.has(key)}
-                    onCheckedChange={() => toggleTag(key)}
-                    aria-label={`Filter by ${label}`}
-                    className="border-white/30 data-[state=checked]:border-white data-[state=checked]:bg-white data-[state=checked]:text-black"
-                  />
-                </label>
-              ))}
-            </PopoverContent>
-          </Popover>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Event"
+        title="Schedule"
+        subtitle={`All times in ${timeZone}. Tap an event for details.`}
+        action={filter}
+      />
 
       {loading ? (
-        <div className="mt-6 space-y-3">
-          <Skeleton className="h-10 w-full rounded-2xl" />
-          <Skeleton className="h-72 w-full rounded-lg" />
+        <div className="space-y-3">
+          <Skeleton className="h-8 w-40 rounded-lg" />
+          <Skeleton className="h-20 w-full rounded-2xl" />
+          <Skeleton className="h-20 w-full rounded-2xl" />
         </div>
-      ) : days.length === 0 ? (
-        <p className="pt-16 text-center text-sm font-light text-[#8A8A8A]">
-          The schedule hasn't been posted yet. Check back soon.
-        </p>
+      ) : visibleDays.length === 0 ? (
+        <EmptyState
+          icon={<CalendarDays className="size-5" strokeWidth={1.75} />}
+          title={
+            selectedTags.size > 0 ? "No matching events" : "Schedule coming soon"
+          }
+          body={
+            selectedTags.size > 0
+              ? "Try clearing a filter."
+              : "The schedule hasn't been posted yet. Check back soon."
+          }
+        />
       ) : (
-        <>
-          {/* Calendar grid */}
-          <div className="relative mt-3">
-            {/* Sticky header — day strip + column labels stay pinned on scroll */}
-            <div className="sticky top-0 z-30 bg-[#070811]/95 pt-2 backdrop-blur-md">
-              {/* Day strip — one cell per hackathon day, today circled. Offset by
-                  the hour-gutter width so it lines up with the columns below. */}
-              <div className="flex">
-                <div className="w-14 shrink-0" />
-                <div
-                  className="grid flex-1 gap-y-1"
-                  style={{
-                    gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))`,
-                  }}
-                >
-                  {days.map((day) => (
-                    <span
-                      key={`${day.dateKey}-weekday`}
-                      className="text-center text-[10px] font-medium tracking-wide text-[#282828] uppercase"
-                    >
-                      {format(day.date, "EEEEE")}
-                    </span>
-                  ))}
-                  <div
-                    className="col-span-full grid rounded-full border border-[#21FFF0]/15 bg-[#101321] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_10px_28px_rgba(0,0,0,0.20)]"
-                    style={{
-                      gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))`,
-                    }}
-                  >
-                    {days.map((day) => {
-                      const isToday = day.dateKey === nowParts.dateKey;
-                      return (
-                        <div
-                          key={day.dateKey}
-                          className="flex items-center justify-center"
-                        >
-                          <span
-                            className={cn(
-                              "flex size-8 items-center justify-center rounded-full text-sm transition-colors",
-                              isToday
-                                ? "bg-[#5900FF] font-medium text-white ring-1 ring-[#21FFF0]/60 shadow-[0_0_18px_rgba(33,255,240,0.28)]"
-                                : "font-light text-white/55",
-                            )}
-                          >
-                            {format(day.date, "d")}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
+        <div className="space-y-10">
+          {visibleDays.map((day) => (
+            <section key={day.dateKey}>
+              <div className="mb-3 flex items-baseline gap-2.5 border-b border-[#E6E1DA] pb-2.5">
+                <h2 className="font-sage text-[22px] leading-none text-[#6B0000] uppercase">
+                  {DAY_FORMAT.format(day.date)}
+                </h2>
+                <span className="text-sm font-semibold text-[#2A1715]/50">
+                  {DATE_FORMAT.format(day.date)}
+                </span>
               </div>
 
-              {/* Column headers — timezone label sits in the hour gutter, on
-                  the same row as the date headers. */}
-              <div className="mt-3 flex border-b border-[#21FFF0]/15">
-                <div className="flex w-14 shrink-0 items-end justify-end pr-2 pb-2">
-                  <span className="text-[11px] font-semibold text-[#8A8A8A]">
-                    {localTimeZone.abbrev || localTimeZone.iana}
-                  </span>
-                </div>
-                {days.map((day) => {
-                  const isToday = day.dateKey === nowParts.dateKey;
-                  return (
-                    <div
-                      key={day.dateKey}
-                      className="min-w-0 flex-1 border-l border-[#21FFF0]/10 px-2 pt-1 pb-2 text-center"
-                    >
-                      <span
-                        className={cn(
-                          "block truncate text-xs font-medium",
-                          isToday
-                            ? "font-semibold text-black"
-                            : "text-[#282828]",
-                        )}
-                      >
-                        {format(day.date, "EEE")} – {format(day.date, "MMM d")}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Body — hour gutter + day columns */}
-            <div className="relative flex" style={{ height: GRID_HEIGHT }}>
-              {/* Hour axis */}
-              <div className="relative w-14 shrink-0">
-                {hours.map((hour) => {
-                  const { value, suffix } = formatHourLabel(hour);
-                  return (
-                    <span
-                      key={hour}
-                      className={cn(
-                        "absolute right-2 text-[11px] font-light text-[#B8B8B8]",
-                        hour !== 0 && "-translate-y-1/2",
-                      )}
-                      style={{ top: hour * HOUR_PX }}
-                    >
-                      {value}
-                      <span className="ml-0.5 text-[8px] text-[#C4C4C4]">
-                        {suffix}
-                      </span>
-                    </span>
-                  );
-                })}
-
-                {showNow && (
-                  <span
-                    className="absolute right-0 z-20 -translate-y-1/2 rounded-sm bg-red-400 px-1.5 py-0.5 text-[10px] font-semibold text-white tabular-nums"
-                    style={{ top: nowTop }}
-                  >
-                    {formatClock(nowParts.hour, nowParts.minute)}
-                  </span>
-                )}
-              </div>
-
-              {/* Day columns */}
-              {days.map((day, dayIndex) => {
-                const isToday = dayIndex === todayIndex;
-                const dayEvents = eventsByDay.get(day.dateKey) ?? [];
-                return (
-                  <div
-                    key={day.dateKey}
-                    className="relative min-w-0 flex-1 border-l border-[#21FFF0]/10"
-                    style={{ backgroundImage: HOUR_LINES }}
-                  >
-                    {dayEvents.map((positioned) => {
-                      const { item, startMin, endMin, lane, laneCount } =
-                        positioned;
-                      const top = (startMin / 60) * HOUR_PX;
-                      const height = Math.max(
-                        MIN_EVENT_PX,
-                        ((endMin - startMin) / 60) * HOUR_PX,
-                      );
-                      const color = tagColor(item.tags ?? []);
-                      const widthPct = 100 / laneCount;
-                      const leftPct = (lane / laneCount) * 100;
-                      const isSelected = item.id === selectedEventId;
-                      return (
-                        <div
-                          key={item.id}
-                          data-event-block
-                          role="button"
-                          tabIndex={0}
-                          aria-label={`View details for ${item.event_name}`}
-                          onClick={() =>
-                            setSelectedEventId((prev) =>
-                              prev === item.id ? null : item.id,
-                            )
+              <ol className="space-y-2.5">
+                {(eventsByDay.get(day.dateKey) ?? []).map(
+                  ({ item, startMin, endMin }) => {
+                    const tags = item.tags ?? [];
+                    const known = tagColor(tags);
+                    const highlight = tags.includes("highlight");
+                    // Untyped events get the StackHack palette rather than
+                    // Harp's grey "Other"; key moments are marked in gold.
+                    const color =
+                      known === FALLBACK_TAG_COLOR
+                        ? {
+                            color: highlight ? "#F0A500" : "#6B0000",
+                            label: highlight ? "Key moment" : "",
                           }
-                          onKeyDown={(event) => {
-                            if (event.key === "Enter" || event.key === " ") {
-                              event.preventDefault();
-                              setSelectedEventId((prev) =>
-                                prev === item.id ? null : item.id,
-                              );
-                            }
-                          }}
+                        : known;
+                    const open = openId === item.id;
+                    const start = Date.parse(item.start_time);
+                    const end = Date.parse(item.end_time);
+                    const live = now >= start && now < end;
+                    return (
+                      <li key={item.id}>
+                        <button
+                          type="button"
+                          onClick={() => setOpenId(open ? null : item.id)}
+                          aria-expanded={open}
                           className={cn(
-                            "absolute cursor-pointer",
-                            isSelected && "z-20",
+                            "group flex w-full gap-4 rounded-2xl border bg-white p-4 text-left transition-colors md:gap-6 md:px-5",
+                            open
+                              ? "border-[#6B0000]/40"
+                              : "border-[#E6E1DA] hover:border-[#6B0000]/25",
                           )}
-                          style={{
-                            top,
-                            height,
-                            left: `${leftPct}%`,
-                            width: `calc(${widthPct}% - 2px)`,
-                          }}
                         >
-                          {/* Dark accent bar — rounded on its own left corners */}
-                          <div
-                            className="absolute inset-y-0 left-0 w-[5px]"
-                            style={{
-                              backgroundColor: color.color,
-                              borderRadius: "5px 0 0 5px",
-                            }}
-                          />
-                          {/* Light fill — square against the bar, rounded on the
-                              right. Goes solid with white text while selected. */}
-                          <div
-                            className="absolute inset-y-0 left-[5px] right-0 overflow-hidden rounded-r-sm px-2 py-1 transition-colors"
-                            style={{
-                              backgroundColor: isSelected
-                                ? color.color
-                                : withAlpha(color.color, 0.18),
-                            }}
-                          >
-                            <p
-                              className={cn(
-                                "truncate text-[11px] leading-tight font-medium",
-                                isSelected ? "text-white" : "text-[#1A1A1A]",
-                              )}
-                            >
-                              {item.event_name}
+                          <div className="w-[72px] shrink-0 pt-0.5 md:w-20">
+                            <p className="text-[15px] font-bold text-[#2A1715] tabular-nums">
+                              {formatMinutesClock(startMin)}
                             </p>
-                            {item.location && height > 34 && (
-                              <p
-                                className={cn(
-                                  "mt-0.5 truncate text-[10px] leading-tight font-light",
-                                  isSelected
-                                    ? "text-white/80"
-                                    : "text-[#6B6B6B]",
-                                )}
-                              >
-                                {item.location}
+                            <p className="text-xs text-[#2A1715]/45 tabular-nums">
+                              {formatDuration(endMin - startMin)}
+                            </p>
+                          </div>
+                          <span
+                            aria-hidden
+                            className="w-1 shrink-0 self-stretch rounded-full"
+                            style={{ backgroundColor: color.color }}
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-start justify-between gap-3">
+                              <p className="text-[15px] font-semibold text-[#2A1715] md:text-base">
+                                {item.event_name}
                               </p>
+                              <ChevronDown
+                                className={cn(
+                                  "mt-0.5 size-4 shrink-0 text-[#2A1715]/35 transition-transform",
+                                  open && "rotate-180",
+                                )}
+                              />
+                            </div>
+                            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#2A1715]/55">
+                              {live && (
+                                <span className="rounded-full bg-[#F0A500] px-2 py-0.5 text-[11px] font-bold tracking-wide text-[#2A1715] uppercase">
+                                  Happening now
+                                </span>
+                              )}
+                              {item.location && (
+                                <span className="inline-flex items-center gap-1">
+                                  <MapPin className="size-3.5" strokeWidth={2} />
+                                  {item.location}
+                                </span>
+                              )}
+                              {color.label && (
+                                <span className="inline-flex items-center gap-1.5">
+                                  <span
+                                    className="size-2 rounded-full"
+                                    style={{ backgroundColor: color.color }}
+                                  />
+                                  {color.label}
+                                </span>
+                              )}
+                            </div>
+                            {open && (
+                              <div className="mt-3 space-y-2 border-t border-[#EFEBE5] pt-3 text-[14px] text-[#2A1715]/70">
+                                <p className="inline-flex items-center gap-2">
+                                  <Clock className="size-3.5" strokeWidth={2} />
+                                  {formatMinutesClock(startMin)} –{" "}
+                                  {formatMinutesClock(endMin)}
+                                </p>
+                                <p className="leading-relaxed whitespace-pre-line">
+                                  {item.description ||
+                                    "More details will be shared closer to the event."}
+                                </p>
+                              </div>
                             )}
                           </div>
-                        </div>
-                      );
-                    })}
-
-                    {/* Now line — thin across every day, thick on today */}
-                    {showNow && (
-                      <div
-                        className="pointer-events-none absolute inset-x-0 z-10 -translate-y-1/2"
-                        style={{ top: nowTop }}
-                      >
-                        <div
-                          className={cn(
-                            "bg-red-400",
-                            isToday
-                              ? "h-[3px] rounded-full"
-                              : "h-px opacity-55",
-                          )}
-                        />
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-
-              {/* Event details card — floats beside the selected event's day
-                  column (Notion-style) on desktop, bottom sheet on mobile. */}
-              {selectedEvent &&
-                (() => {
-                  const { positioned, dayIndex } = selectedEvent;
-                  const { lane, laneCount } = positioned;
-                  const eventTop = (positioned.startMin / 60) * HOUR_PX;
-                  const cardTop = Math.max(
-                    0,
-                    Math.min(eventTop, GRID_HEIGHT - DETAIL_CARD_CLAMP_PX),
-                  );
-                  // Open toward the wider side of the calendar, anchored to the
-                  // selected event's own edge (its lane, not the day column) so
-                  // the card hugs the event even in overlap clusters.
-                  const openRight = dayIndex < days.length / 2;
-                  const columnFraction = `(100% - 56px) / ${days.length}`;
-                  // Flush against the event: the fill is inset 2px from its
-                  // lane's right edge, so subtract it when opening rightward.
-                  const horizontal = openRight
-                    ? {
-                        left: `calc(56px + ${columnFraction} * ${dayIndex + (lane + 1) / laneCount} - 2px)`,
-                      }
-                    : {
-                        right: `calc(${columnFraction} * ${days.length - dayIndex - lane / laneCount})`,
-                      };
-                  return (
-                    <>
-                      <div
-                        data-event-card
-                        className="absolute z-40 hidden w-64 rounded-lg border border-white/15 bg-[#292B35] p-3.5 shadow-[0_18px_45px_rgba(0,0,0,0.48)] md:block"
-                        style={{ top: cardTop, ...horizontal }}
-                      >
-                        <EventDetailsCard
-                          positioned={positioned}
-                          onClose={() => setSelectedEventId(null)}
-                        />
-                      </div>
-                      {/* Mobile sheet — sits just above the bottom tab bar
-                          (fixed bottom-4 + ~4.5rem tall). */}
-                      <div
-                        data-event-card
-                        className="fixed inset-x-4 bottom-[5.5rem] z-50 rounded-lg border border-white/15 bg-[#292B35] p-3.5 shadow-[0_18px_45px_rgba(0,0,0,0.48)] md:hidden"
-                      >
-                        <EventDetailsCard
-                          positioned={positioned}
-                          onClose={() => setSelectedEventId(null)}
-                        />
-                      </div>
-                    </>
-                  );
-                })()}
-            </div>
-          </div>
-        </>
+                        </button>
+                      </li>
+                    );
+                  },
+                )}
+              </ol>
+            </section>
+          ))}
+        </div>
       )}
-    </div>
+    </HackerPage>
   );
 }

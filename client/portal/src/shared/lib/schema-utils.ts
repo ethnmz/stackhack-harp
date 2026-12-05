@@ -3,6 +3,7 @@ import { createElement, type ReactNode } from "react";
 import type { Resolver } from "react-hook-form";
 import { z } from "zod";
 
+import { branding } from "@/branding";
 import type { ApplicationSchemaField } from "@/types";
 
 /** Well-known section labels for backward compatibility with data that lacks section_label. */
@@ -65,10 +66,12 @@ export function getSectionInfo(fields: ApplicationSchemaField[]) {
  */
 export function resolveResumeSectionId(
   fields: ApplicationSchemaField[],
-): string | undefined {
+): string | null {
+  // null (not undefined) so ApplicationSummary's "links" default doesn't kick in.
+  if (!branding.resumeUploads) return null;
   const sectionIds = deriveSections(fields).map((s) => s.id);
   if (sectionIds.includes("links")) return "links";
-  return sectionIds[sectionIds.length - 1];
+  return sectionIds[sectionIds.length - 1] ?? null;
 }
 
 /** Group schema fields by section, sorted by display_order within each section. */

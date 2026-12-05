@@ -42,7 +42,7 @@ func NewSendGrid(apiKey, fromEmail, fromName, hackathonName, portalURL string) *
 	}
 }
 
-// send delivers a rendered HTML email to a single recipient. The Zero Day
+// send delivers a rendered HTML email to a single recipient. The event
 // title image every template references by Content-ID is embedded inline;
 // any further attachments are delivered as regular downloads.
 func (m *SendGridMailer) send(id Identity, toEmail, toName, subject, htmlBody string, attachments ...attachment) error {
@@ -101,7 +101,7 @@ func (m *SendGridMailer) SendMagicLinkEmail(toEmail, magicLink string, codeLifet
 		return err
 	}
 
-	return m.send(id, toEmail, toEmail, "Your Zero Day access link", htmlBody)
+	return m.send(id, toEmail, toEmail, fmt.Sprintf("Your %s sign-in link", id.HackathonName), htmlBody)
 }
 
 func (m *SendGridMailer) SendDecisionEmail(toEmail, toName string, decision Decision) error {

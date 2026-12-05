@@ -41,6 +41,7 @@ import {
   uploadResumeToSignedURL,
 } from "../apply/api";
 import { ResumePreviewDialog } from "../apply/components/ResumePreviewDialog";
+import { HackerPage, PageHeader, Panel, SectionTitle } from "../components/HackerUI";
 import { deleteMyAccount } from "./api";
 
 const MAX_RESUME_SIZE_MB = MAX_RESUME_SIZE_BYTES / (1024 * 1024);
@@ -214,67 +215,63 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl px-5 pt-6 pb-8 md:max-w-5xl md:px-8 md:pt-10">
-      <h1 className="text-2xl font-light tracking-tight text-black">Profile</h1>
+    <HackerPage>
+      <PageHeader eyebrow="Account" title="Profile" />
 
       {/* Identity */}
-      <div className="mt-5 flex items-center gap-4">
+      <Panel className="flex items-center gap-4 p-5">
         <Avatar className="size-16">
           {user?.profilePictureUrl && (
             <AvatarImage src={user.profilePictureUrl} alt="Profile picture" />
           )}
-          <AvatarFallback className="bg-[#F0F0F0] text-lg font-light text-black">
+          <AvatarFallback className="bg-[#6B0000] font-sage text-xl text-[#FBF4E8]">
             {initials(name, user?.email)}
           </AvatarFallback>
         </Avatar>
         <div className="min-w-0">
-          <p className="truncate text-lg font-normal text-black">
+          <p className="font-sage truncate text-xl text-[#6B0000] uppercase">
             {name ?? "Hacker"}
           </p>
           {user?.email && (
-            <p className="truncate text-sm font-light text-[#8A8A8A]">
-              {user.email}
-            </p>
+            <p className="truncate text-sm text-[#2A1715]/55">{user.email}</p>
           )}
         </div>
-      </div>
+      </Panel>
 
       {/* Points — hidden entirely when super admins turn the system off */}
       {pointsEnabled && (
-        <div className="mt-6 flex items-center justify-between rounded-xl border border-[#E5E5E5] px-5 py-4">
+        <Panel className="mt-4 flex items-center justify-between px-5 py-4">
           <div>
-            <p className="text-sm font-normal text-black">{pointsName}</p>
-            <p className="text-xs font-light text-[#8A8A8A]">
+            <p className="text-[15px] font-semibold text-[#2A1715]">{pointsName}</p>
+            <p className="text-[13px] text-[#2A1715]/55">
               Earned from check-ins and events
             </p>
           </div>
-          <span className="text-2xl font-light text-black tabular-nums">
+          <span className="font-sage text-3xl text-[#6B0000] tabular-nums">
             {application?.points ?? 0}
           </span>
-        </div>
+        </Panel>
       )}
 
       {/* Meal group — assigned at check-in, so absent until then */}
       {application?.meal_group && (
-        <div className="mt-6 flex items-center justify-between rounded-xl border border-[#E5E5E5] px-5 py-4">
+        <Panel className="mt-4 flex items-center justify-between px-5 py-4">
           <div>
-            <p className="text-sm font-normal text-black">Meal group</p>
-            <p className="text-xs font-light text-[#8A8A8A]">
+            <p className="text-[15px] font-semibold text-[#2A1715]">Meal group</p>
+            <p className="text-[13px] text-[#2A1715]/55">
               Show this at meal lines
             </p>
           </div>
-          <span className="text-2xl font-light text-black">
+          <span className="font-sage text-3xl text-[#6B0000]">
             {application.meal_group}
           </span>
-        </div>
+        </Panel>
       )}
 
       {/* Settings */}
-      <section className="mt-6">
-        <h2 className="mb-2 text-xs font-light tracking-widest text-[#8A8A8A] uppercase">
-          Settings
-        </h2>
-        <div className="divide-y divide-[#F0F0F0] rounded-xl border border-[#E5E5E5]">
+      <section className="mt-8">
+        <SectionTitle>Settings</SectionTitle>
+        <Panel className="divide-y divide-[#EFEBE5] overflow-hidden">
           {/* Install app */}
           {!install.installed && (
             <button
@@ -284,12 +281,12 @@ export default function ProfilePage() {
             >
               <div className="flex items-center gap-3">
                 <SmartphoneNfc
-                  className="size-4.5 text-black"
+                  className="size-4.5 text-[#6B0000]"
                   strokeWidth={1.5}
                 />
                 <div>
-                  <p className="text-sm font-normal text-black">Install app</p>
-                  <p className="text-xs font-light text-[#8A8A8A]">
+                  <p className="text-[15px] font-semibold text-[#2A1715]">Install app</p>
+                  <p className="text-[13px] text-[#2A1715]/55">
                     {install.platform === "desktop"
                       ? "Add it to your phone's home screen for the full experience"
                       : "Add to home screen for the full experience"}
@@ -302,12 +299,12 @@ export default function ProfilePage() {
           {/* Push notifications */}
           <div className="flex min-h-[68px] items-center justify-between px-5 py-4">
             <div className="flex items-center gap-3">
-              <Bell className="size-4.5 text-black" strokeWidth={1.5} />
+              <Bell className="size-4.5 text-[#6B0000]" strokeWidth={1.5} />
               <div>
-                <p className="text-sm font-normal text-black">
+                <p className="text-[15px] font-semibold text-[#2A1715]">
                   Push notifications
                 </p>
-                <p className="text-xs font-light text-[#8A8A8A]">
+                <p className="text-[13px] text-[#2A1715]/55">
                   {push.supported
                     ? "Decision & event alerts"
                     : "Not supported in this browser"}
@@ -325,10 +322,10 @@ export default function ProfilePage() {
           <div className="flex min-h-[68px] flex-col justify-center px-5 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <FileText className="size-4.5 text-black" strokeWidth={1.5} />
+                <FileText className="size-4.5 text-[#6B0000]" strokeWidth={1.5} />
                 <div>
-                  <p className="text-sm font-normal text-black">Resume</p>
-                  <p className="text-xs font-light text-[#8A8A8A]">
+                  <p className="text-[15px] font-semibold text-[#2A1715]">Resume</p>
+                  <p className="text-[13px] text-[#2A1715]/55">
                     {hasResume ? "On file" : "Not uploaded"}
                     {!canEditResume && application ? " · Locked" : ""}
                   </p>
@@ -385,22 +382,20 @@ export default function ProfilePage() {
               className="hidden"
             />
           </div>
-        </div>
+        </Panel>
       </section>
 
       {/* Account */}
-      <section className="mt-6">
-        <h2 className="mb-2 text-xs font-light tracking-widest text-[#8A8A8A] uppercase">
-          Account
-        </h2>
-        <div className="divide-y divide-[#F0F0F0] rounded-xl border border-[#E5E5E5]">
+      <section className="mt-8">
+        <SectionTitle>Account</SectionTitle>
+        <Panel className="divide-y divide-[#EFEBE5] overflow-hidden">
           <button
             type="button"
             onClick={handleLogout}
             className="flex w-full items-center gap-3 px-5 py-4 text-left transition-colors hover:bg-[#FAFAFA]"
           >
-            <LogOut className="size-4.5 text-black" strokeWidth={1.5} />
-            <span className="text-sm font-normal text-black">Sign out</span>
+            <LogOut className="size-4.5 text-[#6B0000]" strokeWidth={1.5} />
+            <span className="text-[15px] font-semibold text-[#2A1715]">Sign out</span>
           </button>
 
           <AlertDialog>
@@ -413,7 +408,7 @@ export default function ProfilePage() {
                   className="size-4.5 text-destructive"
                   strokeWidth={1.5}
                 />
-                <span className="text-sm font-normal text-destructive">
+                <span className="text-[15px] font-semibold text-destructive">
                   Delete account
                 </span>
               </button>
@@ -442,10 +437,10 @@ export default function ProfilePage() {
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
-        </div>
+        </Panel>
       </section>
 
-      <div className="mt-6">
+      <div className="mt-8">
         <AdminPortalButton />
       </div>
 
@@ -453,6 +448,6 @@ export default function ProfilePage() {
         open={installGuideOpen}
         onOpenChange={setInstallGuideOpen}
       />
-    </div>
+    </HackerPage>
   );
 }

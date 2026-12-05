@@ -28,16 +28,20 @@ export default function HackerPackPage() {
   }, []);
 
   return (
-    <div className="flex h-[calc(100svh-6rem)] flex-col md:h-svh">
+    <div className="px-3 pt-4 pb-10 md:px-8 md:pt-[72px]">
+    <div className="hacker-sheet mx-auto flex h-[calc(100svh-8rem)] max-w-[66rem] flex-col py-2 md:h-[calc(100svh-15rem)] md:py-3">
       <div className="flex w-full items-center justify-between gap-3 px-3 pt-2 md:px-4 md:pt-3">
         <button
           type="button"
           onClick={() => navigate("/app")}
           aria-label="Back"
-          className="-ml-1 flex size-9 items-center justify-center rounded-full text-black transition-transform hover:-translate-x-1"
+          className="-ml-1 flex size-9 items-center justify-center rounded-full text-[#6B0000] transition-transform hover:-translate-x-1"
         >
           <ChevronLeft className="size-5" strokeWidth={1.75} />
         </button>
+        <h1 className="font-sage mr-auto text-2xl text-[#6B0000] uppercase md:text-3xl">
+          Hacker Pack
+        </h1>
         {url && (
           <a
             href={openUrl}
@@ -55,7 +59,7 @@ export default function HackerPackPage() {
         {loading ? (
           <Skeleton className="h-full min-h-[60vh] w-full rounded-sm" />
         ) : !url ? (
-          <div className="flex flex-1 items-center justify-center rounded-sm border border-[#E5E5E5] bg-[#FAFAFA] px-6 py-16 text-center">
+          <div className="flex flex-1 items-center justify-center rounded-sm border border-[#E6DCCB] bg-[#FBF4E8] px-6 py-16 text-center">
             <p className="text-sm font-light text-[#8A8A8A]">
               The Hacker Pack isn't available yet. Check back soon.
             </p>
@@ -72,6 +76,7 @@ export default function HackerPackPage() {
           </div>
         )}
       </div>
+    </div>
     </div>
   );
 }

@@ -37,6 +37,10 @@ func (app *application) spaHandler(staticDir string) http.HandlerFunc {
 			return
 		}
 
+		// Email clients load the heading web font from another origin.
+		if strings.HasPrefix(r.URL.Path, "/fonts/") {
+			w.Header().Set("Access-Control-Allow-Origin", "*")
+		}
 		if strings.HasPrefix(r.URL.Path, "/assets/") {
 			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 		} else {

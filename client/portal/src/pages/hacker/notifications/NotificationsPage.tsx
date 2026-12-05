@@ -5,11 +5,13 @@ import {
   isYesterday,
   parseISO,
 } from "date-fns";
+import { Bell } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import type { NotificationFeedItem } from "@/types";
 
+import { EmptyState, HackerPage, PageHeader, Panel, PanelRow } from "../components/HackerUI";
 import { getNotificationFeed } from "./api";
 
 function groupLabel(date: Date): string {
@@ -52,56 +54,54 @@ export default function NotificationsPage() {
   }, [items]);
 
   return (
-    <div className="mx-auto max-w-2xl px-5 pt-4 pb-8 md:max-w-5xl md:px-8 md:pt-6">
-      <h1 className="text-2xl font-light tracking-tight text-black">
-        Notifications
-      </h1>
+    <HackerPage>
+      <PageHeader
+        eyebrow="Inbox"
+        title="Notifications"
+        subtitle="Announcements and updates from the organizers."
+      />
 
       {loading ? (
-        <div className="mt-6 space-y-3">
-          <Skeleton className="h-16 w-full rounded-lg" />
-          <Skeleton className="h-16 w-full rounded-lg" />
-          <Skeleton className="h-16 w-full rounded-lg" />
+        <div className="space-y-3">
+          <Skeleton className="h-16 w-full rounded-2xl" />
+          <Skeleton className="h-16 w-full rounded-2xl" />
+          <Skeleton className="h-16 w-full rounded-2xl" />
         </div>
       ) : items.length === 0 ? (
-        <p className="pt-12 text-center text-sm font-light text-[#8A8A8A]">
-          No notifications yet.
-        </p>
+        <EmptyState
+          icon={<Bell className="size-5" strokeWidth={1.75} />}
+          title="You're all caught up"
+          body="Announcements from the organizers will show up here."
+        />
       ) : (
-        <div className="mt-4 space-y-6">
+        <div className="space-y-8">
           {groups.map(([label, groupItems]) => (
             <section key={label}>
-              <h2 className="mb-2 text-xs font-light tracking-widest text-[#8A8A8A] uppercase">
+              <p className="mb-2.5 text-xs font-bold tracking-[0.14em] text-[#8C8079] uppercase">
                 {label}
-              </h2>
-              <div className="space-y-3">
+              </p>
+              <Panel className="divide-y divide-[#EFEBE5] overflow-hidden">
                 {groupItems.map((item) => {
                   const content = (
-                    <div className="flex items-center gap-3 rounded-lg border border-[#E5E5E5] bg-white px-4 py-3.5">
-                      <span className="size-2 shrink-0 rounded-full bg-black" />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-baseline justify-between gap-3">
-                          <p className="truncate text-sm font-normal text-black">
-                            {item.title}
-                          </p>
-                          <span className="shrink-0 text-[11px] font-light text-[#B8B8B8]">
-                            {formatDistanceToNow(itemDate(item), {
-                              addSuffix: true,
-                            })}
-                          </span>
-                        </div>
-                        <p className="mt-0.5 text-xs font-light text-[#6B6B6B]">
-                          {item.body}
-                        </p>
-                      </div>
-                    </div>
+                    <PanelRow
+                      icon={<Bell className="size-[18px]" strokeWidth={1.75} />}
+                      title={item.title}
+                      description={item.body}
+                      trailing={
+                        <span className="shrink-0 self-start pt-0.5 text-xs text-[#2A1715]/40">
+                          {formatDistanceToNow(itemDate(item), {
+                            addSuffix: true,
+                          })}
+                        </span>
+                      }
+                    />
                   );
 
                   return item.url ? (
                     <a
                       key={item.id}
                       href={item.url}
-                      className="block active:scale-[0.99]"
+                      className="block transition-colors hover:bg-[#F7F5F2]"
                     >
                       {content}
                     </a>
@@ -109,11 +109,11 @@ export default function NotificationsPage() {
                     <div key={item.id}>{content}</div>
                   );
                 })}
-              </div>
+              </Panel>
             </section>
           ))}
         </div>
       )}
-    </div>
+    </HackerPage>
   );
 }

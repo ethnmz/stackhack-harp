@@ -145,7 +145,7 @@ export function ScannerView() {
         >
           {error ? (
             <div className="flex h-full items-center justify-center p-8 text-center">
-              <div className="space-y-3 text-white/80">
+              <div className="space-y-3 text-[#2A1715]/80">
                 <AlertCircle className="mx-auto size-8" strokeWidth={1.5} />
                 <p className="text-sm font-light">{error}</p>
               </div>
@@ -163,7 +163,7 @@ export function ScannerView() {
                   className={cn(
                     "size-56 rounded-xl border-2",
                     !showPoints
-                      ? "border-white/80"
+                      ? "border-[#3A0000]/80"
                       : spends
                         ? "border-red-400"
                         : "border-emerald-400",

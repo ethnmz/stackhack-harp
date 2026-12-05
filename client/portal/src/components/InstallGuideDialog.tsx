@@ -67,12 +67,15 @@ export function InstallGuideDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex h-[min(45vh,24rem)] items-center justify-center overflow-hidden rounded-xl border border-[#E5E5E5]">
-          <img
-            src={current.src}
-            alt={current.caption}
-            className="max-h-full max-w-full object-contain"
-          />
+        {/* The shipped step screenshots show HackUTD's domain, so they stay
+            hidden until StackHack screenshots exist; the captions carry it. */}
+        <div className="flex h-28 flex-col items-center justify-center gap-1 rounded-xl border border-[#E6DCCB] bg-[#FBF4E8]">
+          <span className="font-sage text-4xl text-[#6B0000]">
+            {step + 1}
+          </span>
+          <span className="text-xs text-[#6B0000]/60">
+            of {IOS_STEPS.length}
+          </span>
         </div>
 
         <div className="flex items-center justify-center gap-1.5">
@@ -81,7 +84,7 @@ export function InstallGuideDialog({
               key={s.src}
               className={cn(
                 "size-1.5 rounded-full transition-colors",
-                i === step ? "bg-black" : "bg-[#E5E5E5]",
+                i === step ? "bg-[#6B0000]" : "bg-[#E6DCCB]",
               )}
             />
           ))}
