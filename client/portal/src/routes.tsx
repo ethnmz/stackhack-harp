@@ -44,6 +44,7 @@ const HackerNotificationsPage = lazy(
   () => import("@/pages/hacker/notifications/NotificationsPage"),
 );
 const HackerFAQPage = lazy(() => import("@/pages/hacker/faq/FAQPage"));
+const HackerTeamsPage = lazy(() => import("@/pages/hacker/teams/TeamsPage"));
 const HackerPackPage = lazy(
   () => import("@/pages/hacker/hacker-pack/HackerPackPage"),
 );
@@ -77,6 +78,7 @@ const AdminGradingPage = lazy(
 const SponsorsPage = lazy(() => import("@/pages/admin/sponsors/SponsorsPage"));
 const FAQAdminPage = lazy(() => import("@/pages/admin/faq/FAQPage"));
 const TracksPage = lazy(() => import("@/pages/admin/tracks/TracksPage"));
+const AdminTeamsPage = lazy(() => import("@/pages/admin/teams/TeamsPage"));
 
 export const router = createBrowserRouter([
   {
@@ -195,6 +197,14 @@ export const router = createBrowserRouter([
             ),
           },
           {
+            path: "teams",
+            element: (
+              <Suspense fallback={<HackerPageLoader />}>
+                <HackerTeamsPage />
+              </Suspense>
+            ),
+          },
+          {
             path: "faq",
             element: (
               <Suspense fallback={<HackerPageLoader />}>
@@ -289,6 +299,14 @@ export const router = createBrowserRouter([
             element: (
               <Suspense fallback={<PageLoader />}>
                 <TracksPage />
+              </Suspense>
+            ),
+          },
+          {
+            path: "teams",
+            element: (
+              <Suspense fallback={<PageLoader />}>
+                <AdminTeamsPage />
               </Suspense>
             ),
           },

@@ -20,10 +20,10 @@ export const branding = {
    * prompts, and as the fallback title on a push notification that arrives
    * without one.
    */
-  appName: "StackHack '27",
+  appName: "StackHack 27",
 
   /** Full name in the PWA manifest — shown on the install prompt. */
-  fullName: "StackHack '27 Portal",
+  fullName: "StackHack 27 Portal",
 
   /**
    * Home-screen label once installed. Kept short deliberately: most launchers
@@ -33,14 +33,14 @@ export const branding = {
 
   /** PWA manifest description, shown in some install UIs and app listings. */
   description:
-    "The hacker portal for StackHack '27, TAMU ColorStack's hackathon: applications, event access, schedules, and updates.",
+    "The hacker portal for StackHack 27, TAMU ColorStack's hackathon: applications, event access, schedules, and updates.",
 
   /**
    * Application name registered with SuperTokens. Appears in the subject and
    * body of magic-link sign-in emails, so it should read as something a
    * hacker recognises.
    */
-  authAppName: "StackHack '27",
+  authAppName: "StackHack 27",
 
   /**
    * Browser UI colour — Android's status bar and the PWA splash screen.

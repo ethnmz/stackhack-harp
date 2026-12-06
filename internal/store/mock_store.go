@@ -1013,8 +1013,76 @@ func NewMockStore() Storage {
 		FAQs:                   &MockFAQsStore{},
 		Tracks:                 &MockTracksStore{},
 		HackerLinks:            &MockHackerLinksStore{},
+		Teams:                  &MockTeamsStore{},
 		PushSubscriptions:      &MockPushSubscriptionsStore{},
 		ScheduledNotifications: &MockScheduledNotificationsStore{},
 		WalkIns:                &MockWalkInsStore{},
 	}
+}
+
+// MockTeamsStore is a mock implementation of the Teams interface
+type MockTeamsStore struct {
+	mock.Mock
+}
+
+func (m *MockTeamsStore) List(ctx context.Context) ([]TeamSummary, error) {
+	args := m.Called()
+	if args.Get(0) == nil {
+		return nil, args.Error(1)
+	}
+	return args.Get(0).([]TeamSummary), args.Error(1)
+}
+
+func (m *MockTeamsStore) GetTeamIDForUser(ctx context.Context, userID string) (string, error) {
+	args := m.Called(userID)
+	return args.String(0), args.Error(1)
+}
+
+func (m *MockTeamsStore) GetDetail(ctx context.Context, teamID string) (*TeamDetail, error) {
+	args := m.Called(teamID)
+	if args.Get(0) == nil {
+		return nil, args.Error(1)
+	}
+	return args.Get(0).(*TeamDetail), args.Error(1)
+}
+
+func (m *MockTeamsStore) Create(ctx context.Context, userID, name string, lookingFor []string, discord *string) (string, error) {
+	args := m.Called(userID, name, lookingFor, discord)
+	return args.String(0), args.Error(1)
+}
+
+func (m *MockTeamsStore) Join(ctx context.Context, teamID, userID string, discord *string) error {
+	return m.Called(teamID, userID, discord).Error(0)
+}
+
+func (m *MockTeamsStore) Leave(ctx context.Context, userID string) error {
+	return m.Called(userID).Error(0)
+}
+
+func (m *MockTeamsStore) Update(ctx context.Context, userID string, u TeamUpdate) error {
+	return m.Called(userID, u).Error(0)
+}
+
+func (m *MockTeamsStore) RemoveMember(ctx context.Context, captainUserID, memberUserID string) error {
+	return m.Called(captainUserID, memberUserID).Error(0)
+}
+
+func (m *MockTeamsStore) DeleteOwn(ctx context.Context, userID string) error {
+	return m.Called(userID).Error(0)
+}
+
+func (m *MockTeamsStore) SetDiscord(ctx context.Context, userID string, discord *string) error {
+	return m.Called(userID, discord).Error(0)
+}
+
+func (m *MockTeamsStore) AdminList(ctx context.Context) ([]TeamDetail, error) {
+	args := m.Called()
+	if args.Get(0) == nil {
+		return nil, args.Error(1)
+	}
+	return args.Get(0).([]TeamDetail), args.Error(1)
+}
+
+func (m *MockTeamsStore) AdminDelete(ctx context.Context, teamID string) error {
+	return m.Called(teamID).Error(0)
 }

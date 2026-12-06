@@ -13,6 +13,7 @@ import {
   Star,
   Trophy,
   UserCheck,
+  UsersRound,
   Users,
 } from "lucide-react";
 import * as React from "react";
@@ -71,6 +72,11 @@ const eventNav = [
     name: "Tracks",
     url: "/admin/tracks",
     icon: Trophy,
+  },
+  {
+    name: "Teams",
+    url: "/admin/teams",
+    icon: UsersRound,
   },
 ];
 

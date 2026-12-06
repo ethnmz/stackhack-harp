@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Bell, CalendarDays, House, ScanLine, User } from "lucide-react";
+import { Bell, CalendarDays, House, ScanLine, User, Users } from "lucide-react";
 import { useLayoutEffect } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 
@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/sidebar";
 import { NavSection, NavUser } from "@/pages/admin/_shared";
 import mark from "@/assets/stackhack-mark.webp";
-import { WarehouseBackdrop } from "@/pages/hacker/components/warehouse/WarehouseBackdrop";
+import { SkyBackdrop } from "@/pages/public/components/SkyBackdrop";
 import { cn } from "@/shared/lib/utils";
 import { useUserStore } from "@/shared/stores";
 
@@ -31,6 +31,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Home", to: "/app", icon: House, end: true },
   { label: "Scan", to: "/app/scan", icon: ScanLine, end: false },
   { label: "Schedule", to: "/app/schedule", icon: CalendarDays, end: false },
+  { label: "Teams", to: "/app/teams", icon: Users, end: false },
   { label: "Notifications", to: "/app/notifications", icon: Bell, end: false },
   { label: "Profile", to: "/app/profile", icon: User, end: false },
 ];
@@ -117,7 +118,7 @@ export default function HackerLayout() {
 
   return (
     <SidebarProvider className="hacker-zero-theme isolate min-h-svh bg-transparent text-[#2A1715]">
-      <WarehouseBackdrop />
+      <SkyBackdrop fixed />
       {/* Onboarding prompts live here, not in providers.tsx, so they never
           appear on the admin portal or the public auth pages. */}
       <InstallPromptHost />

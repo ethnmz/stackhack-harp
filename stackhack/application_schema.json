@@ -319,7 +319,7 @@
   {
     "id": "heard_about",
     "type": "select",
-    "label": "How did you hear about StackHack '27?",
+    "label": "How did you hear about StackHack 27?",
     "required": false,
     "section": "experience",
     "section_label": "Experience & Teams",
@@ -339,7 +339,7 @@
   {
     "id": "saq_1",
     "type": "textarea",
-    "label": "Why do you want to come to StackHack '27? (2–4 sentences)",
+    "label": "Why do you want to come to StackHack 27? (2–4 sentences)",
     "required": true,
     "section": "short_answers",
     "section_label": "Short Answers",
@@ -487,7 +487,7 @@
   {
     "id": "ack_media_release",
     "type": "checkbox",
-    "label": "I understand photos and video will be taken at StackHack '27 and may be used by TAMU ColorStack to promote the event.",
+    "label": "I understand photos and video will be taken at StackHack 27 and may be used by TAMU ColorStack to promote the event.",
     "required": true,
     "section": "agreements",
     "section_label": "Agreements",

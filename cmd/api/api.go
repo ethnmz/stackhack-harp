@@ -140,6 +140,7 @@ const swaggerTagsSorter = `(a, b) => {
 		"admin/schedule",
 		"admin/sponsors",
 		"admin/faq",
+		"admin/teams",
 		"admin/tracks",
 		"superadmin/applications",
 		"superadmin/emails",
@@ -245,6 +246,19 @@ func (app *application) mount() http.Handler {
 			r.Get("/points-config", app.getPointsConfigHandler)
 			r.Get("/hackathon-config", app.getHackathonConfigHandler)
 			r.Delete("/users/me", app.deleteMyAccountHandler)
+
+			// Team matchmaking (submitted applicants; checked in the handlers)
+			r.Route("/teams", func(r chi.Router) {
+				r.Get("/", app.listTeamsHandler)
+				r.Post("/", app.createTeamHandler)
+				r.Get("/me", app.getMyTeamHandler)
+				r.Put("/me", app.updateMyTeamHandler)
+				r.Delete("/me", app.deleteMyTeamHandler)
+				r.Put("/me/discord", app.setMyTeamDiscordHandler)
+				r.Post("/me/leave", app.leaveMyTeamHandler)
+				r.Delete("/me/members/{userID}", app.removeTeamMemberHandler)
+				r.Post("/{teamID}/join", app.joinTeamHandler)
+			})
 			r.Get("/wallet/apple-pass/status", app.getAppleWalletStatusHandler)
 			r.Get("/wallet/apple-pass", app.getAppleWalletPassHandler)
 
@@ -357,6 +371,11 @@ func (app *application) mount() http.Handler {
 					})
 
 					// Challenge tracks
+					r.Route("/teams", func(r chi.Router) {
+						r.Get("/", app.adminListTeamsHandler)
+						r.Delete("/{teamID}", app.adminDeleteTeamHandler)
+					})
+
 					r.Route("/tracks", func(r chi.Router) {
 						r.Get("/", app.listTracksHandler)
 						r.Get("/edit-permission", app.getTrackEditPermissionHandler)

@@ -21,7 +21,7 @@ export function HackerPage({
   wide?: boolean;
 }) {
   // Content sits on a cream sheet so text never lands on the busy
-  // warehouse backdrop; the warehouse stays visible around it.
+  // sky backdrop; the sky stays visible around it.
   return (
     <div
       className={cn(

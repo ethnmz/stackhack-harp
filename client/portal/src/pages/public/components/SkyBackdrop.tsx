@@ -104,9 +104,14 @@ function SteelFrame({ className = "" }: { className?: string }) {
   );
 }
 
-export function SkyBackdrop() {
+/**
+ * The site hero's sky: sun glow, drifting clouds, distant cranes and the city
+ * skyline. `fixed` pins it behind scrolling pages (the hacker portal); the
+ * login page uses the default absolute placement.
+ */
+export function SkyBackdrop({ fixed = false }: { fixed?: boolean }) {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[linear-gradient(180deg,#a3d1f1_0%,#c3e2f6_34%,#e2f0f7_64%,#f1f4f2_100%)]">
+    <div aria-hidden className={`pointer-events-none ${fixed ? "fixed" : "absolute"} inset-0 -z-10 overflow-hidden bg-[linear-gradient(180deg,#a3d1f1_0%,#c3e2f6_34%,#e2f0f7_64%,#f1f4f2_100%)]`}>
       <div className="absolute -top-[180px] right-[-120px] size-[760px] rounded-full bg-[radial-gradient(circle,rgba(255,253,240,0.95)_0%,rgba(255,248,214,0.5)_9%,rgba(255,248,214,0.14)_26%,transparent_52%)]" />
 
       <Cloud className="sky-drift absolute top-[12%] left-[4%] w-[180px] [--drift:70px] [--dur:34s]" />

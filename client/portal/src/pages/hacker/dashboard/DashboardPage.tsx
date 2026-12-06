@@ -6,6 +6,7 @@ import {
   ChevronRight,
   Mail,
   MessageSquare,
+  Users,
 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
@@ -19,7 +20,7 @@ import { hackerLinkIcon } from "@/shared/lib/hacker-link-icons";
 import type { Application, HackerLink, NotificationFeedItem } from "@/types";
 
 import { ApplicationStatusCards } from "../components/ApplicationStatusCards";
-import { WarehouseWelcome } from "../components/warehouse/WarehouseWelcome";
+import { WelcomeHeader } from "../components/WelcomeHeader";
 import {
   HackerPage,
   Panel,
@@ -87,6 +88,7 @@ interface QuickLink {
 
 const QUICK_LINKS: Omit<QuickLink, "href">[] = [
   { label: "Hacker Pack", icon: BookOpen, to: "/app/hacker-pack" },
+  { label: "Find a team", icon: Users, to: "/app/teams" },
   { label: "FAQ", icon: MessageSquare, to: "/app/faq" },
   { label: "Contact", icon: Mail },
 ];
@@ -333,7 +335,7 @@ export default function DashboardPage() {
         <CelebrationEffect id={application.id} type="submit" />
       )}
 
-      <WarehouseWelcome
+      <WelcomeHeader
         eyebrow={hackathonName}
         title={firstName ? `Welcome, ${firstName}` : "Welcome, hacker"}
         subtitle={

@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useState } from "react";
 
 /**
- * Home's greeting, set straight onto the warehouse wall like the site's
+ * Home's greeting, set on the cream sheet like the site's
  * section headings: big Les Flos title, a countdown in white tiles.
  */
 
@@ -51,7 +51,7 @@ function Countdown({ target }: { target: number }) {
   );
 }
 
-export function WarehouseWelcome({
+export function WelcomeHeader({
   eyebrow,
   title,
   subtitle,

@@ -189,6 +189,20 @@ type Storage struct {
 		Update(ctx context.Context, link *HackerLink) error
 		Delete(ctx context.Context, id string) error
 	}
+	Teams interface {
+		List(ctx context.Context) ([]TeamSummary, error)
+		GetTeamIDForUser(ctx context.Context, userID string) (string, error)
+		GetDetail(ctx context.Context, teamID string) (*TeamDetail, error)
+		Create(ctx context.Context, userID, name string, lookingFor []string, discord *string) (string, error)
+		Join(ctx context.Context, teamID, userID string, discord *string) error
+		Leave(ctx context.Context, userID string) error
+		Update(ctx context.Context, userID string, u TeamUpdate) error
+		RemoveMember(ctx context.Context, captainUserID, memberUserID string) error
+		DeleteOwn(ctx context.Context, userID string) error
+		SetDiscord(ctx context.Context, userID string, discord *string) error
+		AdminList(ctx context.Context) ([]TeamDetail, error)
+		AdminDelete(ctx context.Context, teamID string) error
+	}
 	PushSubscriptions interface {
 		Upsert(ctx context.Context, sub *PushSubscription) error
 		DeleteByEndpoint(ctx context.Context, userID, endpoint string) error
@@ -232,6 +246,7 @@ func NewStorage(db *sql.DB) Storage {
 		FAQs:                   &FAQsStore{db: db},
 		Tracks:                 &TracksStore{db: db},
 		HackerLinks:            &HackerLinksStore{db: db},
+		Teams:                  &TeamsStore{db: db},
 		PushSubscriptions:      &PushSubscriptionsStore{db: db},
 		ScheduledNotifications: &ScheduledNotificationsStore{db: db},
 		WalkIns:                &WalkInsStore{db: db},

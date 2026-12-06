@@ -1,4 +1,4 @@
-# Local StackHack '27 stack: Postgres, SuperTokens, Mailpit, and the Harp
+# Local StackHack 27 stack: Postgres, SuperTokens, Mailpit, and the Harp
 # production image (portal + API on :8080). Secrets come from .env.stackhack.
 services:
   db:

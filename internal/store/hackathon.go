@@ -76,6 +76,11 @@ func (s *HackathonStore) Reset(ctx context.Context, opts ResetOptions) (*ResetPa
 			return nil, err
 		}
 
+		// Teams are made up of applicants, so they go with the applications.
+		if _, err := tx.ExecContext(ctx, "TRUNCATE TABLE teams, team_members CASCADE"); err != nil {
+			return nil, err
+		}
+
 		// Do not leave the public form open against an empty application table.
 		// A full reset also closes it through resetHackathonConfig below, but the
 		// applications option is independently callable.
