@@ -25,7 +25,7 @@ const BUTTON =
 const LEGAL_LINK = "font-medium text-[#6b0000] underline underline-offset-2";
 
 // StackHack sky behind a single cream card, matching the marketing site.
-function StackHackShell({ children }: { children: ReactNode }) {
+export function StackHackShell({ children }: { children: ReactNode }) {
   return (
     <main className="font-satoshi relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pt-20 pb-12 text-[#3a0000] sm:px-8">
       <SkyBackdrop />
@@ -67,7 +67,7 @@ function StackHackShell({ children }: { children: ReactNode }) {
   );
 }
 
-function Eyebrow({ children }: { children: ReactNode }) {
+export function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <p className="mb-2 text-[12px] font-bold tracking-[0.16em] text-[#c98200] uppercase">
       {children}
@@ -75,7 +75,7 @@ function Eyebrow({ children }: { children: ReactNode }) {
   );
 }
 
-function Heading({ children }: { children: ReactNode }) {
+export function Heading({ children }: { children: ReactNode }) {
   return (
     <h1 className="font-sage text-[clamp(2rem,8vw,2.75rem)] text-balance leading-[0.95] text-[#6b0000] uppercase">
       {children}

@@ -3,3 +3,5 @@
 tmp
 client/portal/node_modules
 client/portal/dist
+.env.*
+!.env.example
