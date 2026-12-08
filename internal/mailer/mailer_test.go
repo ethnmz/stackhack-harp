@@ -22,7 +22,7 @@ func TestMagicLinkTemplateRenders(t *testing.T) {
 		`alt="StackHack"`,
 		"hacker@example.com",
 		"https://portal.test/auth/verify?token=abc123",
-		"cid:zero-day-title.webp",
+		"cid:stackhack-logo.png",
 		`bgcolor="#FBF4E8"`,
 		"15 minutes",
 		"HackUTD 2026",

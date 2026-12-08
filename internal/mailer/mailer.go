@@ -24,19 +24,19 @@ const (
 	defaultQRAttachmentFilename = "qr-code.png"
 
 	// brandImageContentID is the Content-ID every template references as
-	// cid:zero-day-title.webp. The image is embedded inline on every send so
+	// cid:stackhack-logo.png. The image (a PNG: Gmail flattens WebP transparency to black) is embedded inline on every send so
 	// the header renders without the client having to fetch a remote asset.
-	brandImageContentID   = "zero-day-title.webp"
-	brandImageContentType = "image/webp"
+	brandImageContentID   = "stackhack-logo.png"
+	brandImageContentType = "image/png"
 )
 
 // brandImagePaths are tried in order: the production container ships the
 // asset under static/, while local dev and tests read it from the portal
 // source tree (from the repo root or from within this package).
 var brandImagePaths = []string{
-	"static/email-assets/zero-day-title.webp",
-	"client/portal/src/assets/title-login.webp",
-	"../../client/portal/src/assets/title-login.webp",
+	"static/email-assets/stackhack-logo.png",
+	"client/portal/src/assets/email-logo.png",
+	"../../client/portal/src/assets/email-logo.png",
 }
 
 // attachment is a provider-agnostic file to attach to an outgoing email.
