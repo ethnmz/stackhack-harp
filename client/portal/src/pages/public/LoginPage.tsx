@@ -28,11 +28,11 @@ const LEGAL_LINK = "font-medium text-[#6b0000] underline underline-offset-2";
 export function StackHackShell({ children }: { children: ReactNode }) {
   return (
     <main className="font-satoshi relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pt-20 pb-12 text-[#3a0000] sm:px-8">
-      <SkyBackdrop />
+      <SkyBackdrop plain />
       <a
         href={SITE_URL}
         aria-label="Back to StackHack"
-        className="group absolute top-6 left-5 flex size-11 items-center justify-center rounded-full bg-white text-[#6b0000] shadow-[0_4px_0_#d9cbb6] transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#f0a500] focus-visible:outline-none sm:left-8"
+        className="card-enter group absolute top-6 left-5 flex size-11 items-center justify-center rounded-full bg-white text-[#6b0000] shadow-[0_4px_0_#d9cbb6] transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#f0a500] focus-visible:outline-none sm:left-8"
       >
         <ArrowLeft
           aria-hidden
@@ -41,7 +41,7 @@ export function StackHackShell({ children }: { children: ReactNode }) {
         />
       </a>
 
-      <div className="flex w-full max-w-[520px] flex-col items-center gap-6">
+      <div className="card-enter flex w-full max-w-[520px] flex-col items-center gap-6">
         <div className="flex items-center gap-3">
           <img src={mark} alt="" aria-hidden className="w-[56px]" />
           <span className="font-sage text-[34px] leading-none text-[#6b0000] uppercase">

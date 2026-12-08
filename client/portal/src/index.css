@@ -1238,3 +1238,26 @@ body.hacker-zero-portals
     animation: none;
   }
 }
+
+/* Entrance after the StackHack site's Register zoom (class set in index.html):
+   the sky and city are already in place from the zoom, so the cranes, clouds
+   and sun drift in behind the city, then the card rises. */
+html.enter-zoom .sky-enter {
+  transform-origin: 50% 100%;
+  animation: sky-enter 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html.enter-zoom .card-enter {
+  animation: card-enter 0.7s 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes sky-enter {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+}
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}

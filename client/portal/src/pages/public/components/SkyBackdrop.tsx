@@ -109,22 +109,28 @@ function SteelFrame({ className = "" }: { className?: string }) {
  * skyline. `fixed` pins it behind scrolling pages (the hacker portal); the
  * login page uses the default absolute placement.
  */
-export function SkyBackdrop({ fixed = false }: { fixed?: boolean }) {
+export function SkyBackdrop({ fixed = false, plain = false }: { fixed?: boolean; plain?: boolean }) {
   return (
     <div aria-hidden className={`pointer-events-none ${fixed ? "fixed" : "absolute"} inset-0 -z-10 overflow-hidden bg-[linear-gradient(180deg,#a3d1f1_0%,#c3e2f6_34%,#e2f0f7_64%,#f1f4f2_100%)]`}>
-      <div className="absolute -top-[180px] right-[-120px] size-[760px] rounded-full bg-[radial-gradient(circle,rgba(255,253,240,0.95)_0%,rgba(255,248,214,0.5)_9%,rgba(255,248,214,0.14)_26%,transparent_52%)]" />
+      {/* plain: just sky + city, the exact frame the site's Register zoom lands on */}
+      {!plain && (
+        <div className="sky-enter absolute inset-0">
+          <div className="absolute -top-[180px] right-[-120px] size-[760px] rounded-full bg-[radial-gradient(circle,rgba(255,253,240,0.95)_0%,rgba(255,248,214,0.5)_9%,rgba(255,248,214,0.14)_26%,transparent_52%)]" />
 
-      <Cloud className="sky-drift absolute top-[12%] left-[4%] w-[180px] [--drift:70px] [--dur:34s]" />
-      <Cloud variant={1} className="sky-drift absolute top-[6%] left-[38%] hidden w-[130px] [--drift:-60px] [--dur:28s] sm:block" />
-      <Cloud className="sky-drift absolute top-[22%] right-[8%] hidden w-[150px] [--drift:-50px] [--dur:40s] md:block" />
-      <Cloud variant={1} className="sky-drift absolute top-[44%] left-[10%] hidden w-[110px] [--drift:40px] [--dur:46s] lg:block" />
+          <Cloud className="sky-drift absolute top-[12%] left-[4%] w-[180px] [--drift:70px] [--dur:34s]" />
+          <Cloud variant={1} className="sky-drift absolute top-[6%] left-[38%] hidden w-[130px] [--drift:-60px] [--dur:28s] sm:block" />
+          <Cloud className="sky-drift absolute top-[22%] right-[8%] hidden w-[150px] [--drift:-50px] [--dur:40s] md:block" />
+          <Cloud variant={1} className="sky-drift absolute top-[44%] left-[10%] hidden w-[110px] [--drift:40px] [--dur:46s] lg:block" />
 
-      <TowerCrane className="absolute bottom-[150px] left-[5%] hidden w-[320px] opacity-85 md:block lg:bottom-[200px]" />
-      <TowerCrane flip load={false} className="absolute right-[24%] bottom-[200px] hidden w-[220px] opacity-60 lg:block lg:bottom-[250px]" />
-      <SteelFrame className="absolute right-[12%] bottom-[150px] hidden w-[150px] opacity-90 md:block lg:bottom-[190px]" />
+          <TowerCrane className="absolute bottom-[150px] left-[5%] hidden w-[320px] opacity-85 md:block lg:bottom-[200px]" />
+          <TowerCrane flip load={false} className="absolute right-[24%] bottom-[200px] hidden w-[220px] opacity-60 lg:block lg:bottom-[250px]" />
+          <SteelFrame className="absolute right-[12%] bottom-[150px] hidden w-[150px] opacity-90 md:block lg:bottom-[190px]" />
 
+        </div>
+      )}
+
+      {/* The site's Register zoom lands its city exactly here (keep sizes in sync with RegisterTransition.tsx and index.html). */}
       <img src={city} alt="" className="absolute inset-x-0 bottom-0 h-[220px] w-full object-cover object-bottom sm:h-[280px] lg:h-[340px]" />
-      <div className="absolute inset-x-0 bottom-0 h-[120px] bg-gradient-to-t from-[#e4f0f6] to-transparent" />
     </div>
   );
 }

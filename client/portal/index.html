@@ -32,6 +32,30 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- Arriving from the StackHack site's Register zoom: paint the same sky
+         straight away, then let the page settle in (see .enter-zoom in index.css). -->
+    <script>
+      (function () {
+        var u = new URL(location.href);
+        if (u.searchParams.get("enter") !== "zoom") return;
+        u.searchParams.delete("enter");
+        history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var html = document.documentElement;
+        html.classList.add("enter-zoom");
+        // Same sky + city the zoom ended on, painted before the app loads.
+        var css = document.createElement("style");
+        css.textContent =
+          "html.enter-zoom{background:linear-gradient(180deg,#a3d1f1 0%,#c3e2f6 34%,#e2f0f7 64%,#f1f4f2 100%) fixed}" +
+          "html.enter-zoom body::before{content:'';position:fixed;left:0;right:0;bottom:0;height:220px;background:url(/city-skyline.svg) 50% 100%/cover no-repeat}" +
+          "@media (min-width:640px){html.enter-zoom body::before{height:280px}}" +
+          "@media (min-width:1024px){html.enter-zoom body::before{height:340px}}";
+        document.head.appendChild(css);
+        setTimeout(function () {
+          html.classList.remove("enter-zoom");
+        }, 2600);
+      })();
+    </script>
     <title>%HARP_TITLE%</title>
   </head>
   <body>
