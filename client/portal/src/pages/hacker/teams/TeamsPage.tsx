@@ -13,6 +13,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
 
+import { LoadingScreen } from "@/components/Spinner";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -32,7 +33,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/shared/lib/utils";
 
@@ -331,11 +331,7 @@ function BrowseTeams({
       </div>
 
       {teams === null ? (
-        <div className="space-y-3">
-          {[0, 1, 2].map((i) => (
-            <Skeleton key={i} className="h-24 w-full rounded-2xl" />
-          ))}
-        </div>
+        <LoadingScreen className="min-h-[40vh]" />
       ) : visible.length === 0 ? (
         <EmptyState
           icon={<Users className="size-5" strokeWidth={1.75} />}
@@ -842,11 +838,7 @@ export default function TeamsPage() {
           body="Refresh the page to try again."
         />
       ) : me === null ? (
-        <div className="space-y-3">
-          {[0, 1, 2].map((i) => (
-            <Skeleton key={i} className="h-24 w-full rounded-2xl" />
-          ))}
-        </div>
+        <LoadingScreen className="min-h-[40vh]" />
       ) : !me.eligible ? (
         <Panel className="flex flex-col items-center px-6 py-14 text-center">
           <span className="flex size-12 items-center justify-center rounded-2xl bg-[#F4F1EC] text-[#6B0000]">

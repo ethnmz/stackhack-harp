@@ -2,13 +2,13 @@ import { ChevronLeft, MessageSquare } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 
+import { LoadingScreen } from "@/components/Spinner";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Skeleton } from "@/components/ui/skeleton";
 import { renderLabel } from "@/shared/lib/schema-utils";
 
 import { EmptyState, HackerPage, PageHeader, Panel } from "../components/HackerUI";
@@ -53,11 +53,7 @@ export default function FAQPage() {
       />
 
       {loading ? (
-        <div className="space-y-3">
-          <Skeleton className="h-16 w-full rounded-2xl" />
-          <Skeleton className="h-16 w-full rounded-2xl" />
-          <Skeleton className="h-16 w-full rounded-2xl" />
-        </div>
+        <LoadingScreen className="min-h-[40vh]" />
       ) : faqs.length === 0 ? (
         <EmptyState
           icon={<MessageSquare className="size-5" strokeWidth={1.75} />}

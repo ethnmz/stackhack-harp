@@ -2,7 +2,7 @@ import { ChevronLeft, ExternalLink } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { LoadingScreen } from "@/components/Spinner";
 
 import { fetchHackerPackURL } from "./api";
 
@@ -57,7 +57,7 @@ export default function HackerPackPage() {
 
       <div className="mt-2 flex w-full flex-1 flex-col px-3 pb-3 md:px-4 md:pb-4">
         {loading ? (
-          <Skeleton className="h-full min-h-[60vh] w-full rounded-sm" />
+          <LoadingScreen className="min-h-[60vh]" />
         ) : !url ? (
           <div className="flex flex-1 items-center justify-center rounded-sm border border-[#E6DCCB] bg-[#FBF4E8] px-6 py-16 text-center">
             <p className="text-sm font-light text-[#8A8A8A]">

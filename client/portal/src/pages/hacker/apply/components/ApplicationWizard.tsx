@@ -4,9 +4,9 @@ import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { useNavigate } from "react-router";
 
 import { IncompleteFormAlert } from "@/components/IncompleteFormAlert";
+import { LoadingScreen } from "@/components/Spinner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
-import { Skeleton } from "@/components/ui/skeleton";
 import { errorAlert, getRequest, postRequest } from "@/shared/lib/api";
 import { DEFAULT_FEATURE_FLAGS } from "@/shared/lib/feature-defaults";
 import {
@@ -650,21 +650,7 @@ export function ApplicationWizard({ userEmail }: ApplicationWizardProps) {
 
   // Loading state
   if (loading) {
-    return (
-      <div className="mx-auto max-w-md space-y-6 px-5 py-10 md:max-w-5xl">
-        <Skeleton className="h-4 w-32" />
-        <Skeleton className="h-9 w-64" />
-        <div className="space-y-4">
-          {[...Array(5)].map((_, i) => (
-            <div key={i} className="space-y-2">
-              <Skeleton className="h-4 w-40" />
-              <Skeleton className="h-11 w-full" />
-            </div>
-          ))}
-        </div>
-        <Skeleton className="h-12 w-full rounded-full" />
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   // Applications closed

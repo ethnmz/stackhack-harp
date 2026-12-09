@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Navigate } from "react-router";
 import { useSessionContext } from "supertokens-auth-react/recipe/session";
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { LoadingScreen } from "@/components/Spinner";
 import { useUserStore } from "@/shared/stores";
 
 interface RequireSuperAdminProps {
@@ -30,13 +30,7 @@ const RequireSuperAdmin = ({ children }: RequireSuperAdminProps) => {
 
   // Show loading if session is loading or actively fetching user data
   if (session.loading || loading) {
-    return (
-      <div className="flex-1 p-6 space-y-4">
-        <Skeleton className="h-8 w-48" />
-        <Skeleton className="h-32 w-full rounded-xl" />
-        <Skeleton className="h-64 w-full rounded-xl" />
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   // No session means not authenticated
@@ -46,13 +40,7 @@ const RequireSuperAdmin = ({ children }: RequireSuperAdminProps) => {
 
   // Session exists but no user data - show loading while fetch happens
   if (!user) {
-    return (
-      <div className="flex-1 p-6 space-y-4">
-        <Skeleton className="h-8 w-48" />
-        <Skeleton className="h-32 w-full rounded-xl" />
-        <Skeleton className="h-64 w-full rounded-xl" />
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   // Final check using user from store (source of truth after API call)

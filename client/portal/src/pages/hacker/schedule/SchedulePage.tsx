@@ -7,13 +7,13 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
+import { LoadingScreen } from "@/components/Spinner";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Skeleton } from "@/components/ui/skeleton";
 import { getLocalTimeZoneLabel } from "@/shared/lib/datetime";
 import {
   FALLBACK_TAG_COLOR,
@@ -201,11 +201,7 @@ export default function SchedulePage() {
       />
 
       {loading ? (
-        <div className="space-y-3">
-          <Skeleton className="h-8 w-40 rounded-lg" />
-          <Skeleton className="h-20 w-full rounded-2xl" />
-          <Skeleton className="h-20 w-full rounded-2xl" />
-        </div>
+        <LoadingScreen className="min-h-[40vh]" />
       ) : visibleDays.length === 0 ? (
         <EmptyState
           icon={<CalendarDays className="size-5" strokeWidth={1.75} />}

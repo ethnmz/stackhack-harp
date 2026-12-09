@@ -8,7 +8,7 @@ import {
 import { Bell } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { LoadingScreen } from "@/components/Spinner";
 import type { NotificationFeedItem } from "@/types";
 
 import { EmptyState, HackerPage, PageHeader, Panel, PanelRow } from "../components/HackerUI";
@@ -62,11 +62,7 @@ export default function NotificationsPage() {
       />
 
       {loading ? (
-        <div className="space-y-3">
-          <Skeleton className="h-16 w-full rounded-2xl" />
-          <Skeleton className="h-16 w-full rounded-2xl" />
-          <Skeleton className="h-16 w-full rounded-2xl" />
-        </div>
+        <LoadingScreen className="min-h-[40vh]" />
       ) : items.length === 0 ? (
         <EmptyState
           icon={<Bell className="size-5" strokeWidth={1.75} />}
