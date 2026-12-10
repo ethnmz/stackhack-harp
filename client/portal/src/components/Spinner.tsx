@@ -1,3 +1,4 @@
+import { SkyBackdrop } from "@/pages/public/components/SkyBackdrop";
 import { cn } from "@/shared/lib/utils";
 
 /** Maroon ring spinner used for every loading state in the portal. */
@@ -14,7 +15,7 @@ export function Spinner({ className }: { className?: string }) {
 }
 
 interface LoadingScreenProps {
-  /** Cover the whole viewport with the portal's cream background. */
+  /** Cover the whole viewport with the sky-and-city backdrop. */
   fullscreen?: boolean;
   label?: string;
   className?: string;
@@ -32,10 +33,12 @@ export function LoadingScreen({
       aria-label={label}
       className={cn(
         "flex w-full items-center justify-center",
-        fullscreen ? "min-h-svh bg-[#FBF4E8]" : "min-h-[50vh] flex-1",
+        fullscreen ? "relative isolate min-h-svh" : "min-h-[50vh] flex-1",
         className,
       )}
     >
+      {/* Full-screen loads sit on the login page's sky and city. */}
+      {fullscreen && <SkyBackdrop fixed plain />}
       <Spinner />
     </div>
   );
